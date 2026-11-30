@@ -638,7 +638,7 @@
       const box = $("grid");
       const list = products.filter(p => activeCat === "全部" || (p.category || "其他") === activeCat);
       if (!list.length) { box.innerHTML = '<div class="msg">衣櫥目前空空的</div>'; return; }
-      const showCat = categories().length > 1;
+      const showCat = false;
       box.innerHTML = list.map((p, i) => `
         <div class="card">
           <div class="slides">
