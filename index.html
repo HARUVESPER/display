@@ -6,12 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <title>HARUVESPER 衣櫥</title>
-  <meta name="description" content="HARUVESPER：娃娃的手作毛線娃衣，接單訂製。">
+  <meta name="description" content="HARUVESPER：10 公分娃娃的手作毛線娃衣，接單訂製。">
   <link rel="icon" type="image/png" href="haruvesper.png">
-  <link rel="apple-touch-icon" href="haruvesper.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#F8F6F3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+TC:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
   <style>
     :root {
       --bg: #F8F6F3;
@@ -24,8 +26,8 @@
       --muted: #6F6A66;
       --accent: #7A6A9A;
       --accent-ink: #5E5180;
-      --serif-en: "Cormorant Garamond", "Noto Serif TC", serif;
-      --serif-tc: "Noto Serif TC", "Cormorant Garamond", serif;
+      --serif-en: "Cinzel", "Noto Sans TC", serif;
+      --serif-tc: "Noto Sans TC", sans-serif;
       --nav-h: 0px;
     }
  
@@ -57,7 +59,7 @@
     .brand img { width: 44px; height: 44px; border-radius: 10px; }
     .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
     .brand-name b { font-size: 26px; font-weight: 600; letter-spacing: 0.14em; }
-    .brand-name small { font-size: 11px; letter-spacing: 0.28em; color: var(--muted); }
+    .brand-name small { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); margin-top: 3px; }
     .top-nav { display: flex; align-items: center; gap: 4px 28px; flex-wrap: wrap; font-size: 17px; }
     .top-nav a { text-decoration: none; padding: 10px 0; border-bottom: 1.5px solid transparent; }
     .top-nav a.active { border-bottom-color: var(--accent); }
@@ -91,30 +93,32 @@
     }
     .eyebrow { font-size: 13px; letter-spacing: 0.4em; color: var(--muted); }
     .hero h1 { margin: 0; font-size: 52px; font-weight: 500; letter-spacing: 0.08em; line-height: 1.05; }
-    .hero .tagline { margin: 0; font-size: 20px; font-style: italic; color: var(--ink-2); }
+    .hero .tagline { margin: 0; font-size: 15px; letter-spacing: 0.06em; color: var(--ink-2); }
     .hero .short-rule { width: 120px; height: 1px; background: var(--line-strong); }
     .hero p.tc { margin: 0; font-size: 15px; line-height: 1.9; color: var(--ink-2); }
     .about-h { margin: 6px 0 0; font-family: var(--serif-tc); font-size: 17px; font-weight: 600; letter-spacing: 0.06em; }
     .about-cols { display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 40px 0 16px; border-bottom: 1px solid var(--line); }
     .about-cols > div { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
     .about-cols p { margin: 0; font-size: 15px; line-height: 1.9; color: var(--ink-2); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .hero-actions { display: flex; flex-wrap: nowrap; gap: 12px; margin-top: 6px; }
+    .hero-actions .btn { flex: 0 1 auto; text-align: center; white-space: nowrap; letter-spacing: 0.1em; padding: 12px 20px; }
     .hero-img { flex: 1.3 1 420px; min-width: 0; min-height: 340px; position: relative; background: #E6E2DC; }
     .hero-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
  
     .arrivals { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
     .arrival {
-      flex: 0 0 240px; scroll-snap-align: start; border: 0; padding: 0; background: none; text-align: left;
+      flex: 0 0 240px; min-width: 0; scroll-snap-align: start; border: 0; padding: 0; background: none; text-align: left;
       cursor: zoom-in; display: flex; flex-direction: column; gap: 10px;
     }
-    .arrival img, .ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--panel); box-shadow: 0 6px 18px rgba(52, 48, 46, 0.08); }
+    .arrival img, .ph { width: 100%; height: auto; min-height: 0; flex: none; aspect-ratio: 4 / 5; object-fit: cover; background: var(--panel); box-shadow: 0 6px 18px rgba(52, 48, 46, 0.08); }
     .item-meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--serif-tc); font-size: 14px; }
     .item-meta .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
     .item-meta .price { color: var(--muted); white-space: nowrap; }
  
     /* ---------- 衣櫥 ---------- */
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-    .chip { font-size: 17px; padding: 8px 18px; min-height: 44px; cursor: pointer; background: none; border: 1px solid var(--line-strong); }
+    .chips { display: flex; flex-wrap: nowrap; gap: 8px; margin-bottom: 24px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: none; white-space: nowrap; font-size: 14px; padding: 6px 14px; min-height: 36px; cursor: pointer; background: none; border: 1px solid var(--line-strong); }
     .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px; }
     .card { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -134,17 +138,26 @@
     /* ---------- 許願池 ---------- */
     .narrow { max-width: 760px; margin: 0 auto; }
     .intro p { margin: 0 0 6px; font-family: var(--serif-tc); font-size: 15px; line-height: 1.9; color: var(--ink-2); }
-    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 40px; }
-    .stat { flex: 1 1 200px; background: var(--card); border: 1px solid #E5E1DB; padding: 16px 20px; display: flex; flex-direction: column; gap: 2px; }
-    .stat small { font-size: 13px; letter-spacing: 0.2em; color: var(--muted); }
-    .stat span { font-family: var(--serif-tc); font-size: 17px; display: flex; align-items: center; gap: 8px; }
-    .stat .led { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-    .stat .led.off { background: #B9B3AC; }
-    .steps { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 48px; }
-    .step { flex: 1 1 200px; min-width: 0; border-top: 1px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
-    .step small { font-size: 13px; letter-spacing: 0.24em; color: var(--muted); }
-    .step b { font-family: var(--serif-tc); font-size: 17px; font-weight: 600; }
-    .step span { font-family: var(--serif-tc); font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+    .process { background: var(--card); border: 1px solid #E5E1DB; margin: 24px 0 40px; }
+    .process-status { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--panel); border-bottom: 1px solid #E5E1DB; }
+    .ps { min-width: 0; padding: 14px 20px; display: flex; flex-direction: column; gap: 2px; border-left: 1px solid #E5E1DB; }
+    .ps:first-child { border-left: 0; }
+    .ps small { font-size: 12px; letter-spacing: 0.2em; color: var(--muted); }
+    .ps > span { font-family: var(--serif-tc); font-size: 15px; display: flex; align-items: center; gap: 8px; }
+    .led { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+    .led.off { background: #B9B3AC; }
+    .timeline { list-style: none; margin: 0; padding: 24px 24px 26px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+    .timeline li { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .timeline li::before { content: ""; position: absolute; top: 15px; left: 38px; right: -18px; height: 1px; background: var(--line-strong); }
+    .timeline li:last-child::before { display: none; }
+    .timeline i {
+      font-style: normal; width: 30px; height: 30px; border-radius: 50%; flex: none; position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--accent); color: var(--accent-ink); background: var(--card); font-family: var(--serif-en); font-size: 13px;
+    }
+    .timeline li div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .timeline b { font-family: var(--serif-tc); font-size: 16px; font-weight: 500; }
+    .timeline span { font-family: var(--serif-tc); font-size: 14px; color: var(--ink-2); line-height: 1.7; }
  
     .wish-form { background: var(--panel); padding: 28px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
     .wish-form h2 { margin: 0; font-size: 28px; font-weight: 500; }
@@ -170,7 +183,7 @@
     .wish .txt { flex: 1; min-width: 0; font-family: var(--serif-tc); font-size: 14px; color: var(--ink-2); word-break: break-word; }
     .wish-no { display: block; font-family: var(--serif-en); font-size: 13px; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 2px; }
     .thumb.lock { display: flex; align-items: center; justify-content: center; color: var(--accent-ink); background: #EDE7F5; }
-    .ig-mask { color: var(--muted); font-family: var(--serif-en); letter-spacing: 0.04em; margin-left: 4px; }
+    .ig-mask { color: var(--muted); font-family: var(--serif-tc); letter-spacing: 0.04em; margin-left: 4px; }
     .badge { font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
     .badge.s3 { background: #FCFBF9; color: #6F6A66; border: 1px dashed #CFCAC3; }
     .badge.s0 { background: #ECE9E4; color: #4A4642; }
@@ -188,8 +201,8 @@
       display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
     }
     .site-footer img { width: 40px; height: 40px; border-radius: 9px; }
-    .site-footer b { font-size: 20px; letter-spacing: 0.2em; font-weight: 600; }
-    .site-footer small { font-size: 12px; letter-spacing: 0.24em; color: var(--muted); }
+    .site-footer b { font-size: 18px; letter-spacing: 0.2em; font-weight: 600; }
+    .site-footer small { font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
     .site-footer a { font-size: 14px; color: var(--accent-ink); padding: 8px 0; }
  
     /* ---------- 全螢幕看圖 ---------- */
@@ -215,7 +228,7 @@
     /* ---------- 手機底部導覽 ---------- */
     .bottom-nav { display: none; }
     @media (max-width: 700px) {
-      :root { --nav-h: calc(68px + env(safe-area-inset-bottom)); }
+      :root { --nav-h: calc(54px + env(safe-area-inset-bottom)); }
       .wrap { padding: 0 16px; }
       .site-header { justify-content: center; padding: 16px; }
       .top-nav { display: none; }
@@ -226,15 +239,60 @@
       .sec-head h2 { font-size: 26px; }
       .arrival { flex-basis: 150px; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
-      .wish-form { padding: 20px; }
       .lb-arrow { display: none; }
+ 
+      /* 手機：文字與間距收緊 */
+      body { line-height: 1.55; }
+      .brand-name b { font-size: 22px; letter-spacing: 0.1em; }
+      .brand-name small { font-size: 10px; letter-spacing: 0.04em; }
+      .hero-actions { gap: 8px; }
+      .hero-actions .btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 10px 8px; font-size: 14px; letter-spacing: 0.08em; }
+      .hero-actions .en-label { display: none; }
+      .hero h1 { font-size: 32px; letter-spacing: 0.04em; }
+      .hero-text { gap: 12px; }
+      .hero p.tc, .about-cols p { font-size: 14px; line-height: 1.75; }
+      .about-cols { gap: 24px; padding: 28px 0 12px; }
+      .sec-head { margin-bottom: 16px; }
+      .sec-head h1, .sec-head h2 { white-space: normal; }
+      .sec-head h1 { font-size: 26px; }
+      .sec-head h2 { font-size: 22px; }
+      .sec-head .sub { font-size: 14px; }
+      .arrivals { gap: 12px; }
+      .arrival { flex-basis: 46%; }
+      .arrival .item-meta, .card .item-meta { flex-direction: column; gap: 0; }
+      .item-meta { font-size: 13px; }
+ 
+      /* 手機：許願頁 */
+      .intro p { font-size: 14px; line-height: 1.75; margin-bottom: 4px; }
+      .process { margin: 16px 0 24px; }
+      .process-status { grid-template-columns: 1fr; }
+      .ps { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-left: 0; border-top: 1px solid #E5E1DB; }
+      .ps:first-child { border-top: 0; }
+      .ps > span { font-size: 14px; text-align: right; }
+      .timeline { grid-template-columns: 1fr; gap: 16px; padding: 16px 14px 18px; }
+      .timeline li { flex-direction: row; gap: 12px; }
+      .timeline li::before { top: 30px; bottom: -16px; left: 14px; right: auto; width: 1px; height: auto; }
+      .timeline i { width: 28px; height: 28px; font-size: 12px; }
+      .timeline b { font-size: 15px; }
+      .timeline span { font-size: 13px; line-height: 1.6; }
+      .wish-form { padding: 18px 16px; gap: 12px; margin-bottom: 28px; }
+      .wish-form h2 { font-size: 22px; }
+      .field input[type="text"], .field textarea, .field input[type="file"] { padding: 10px 12px; }
+      .check label { font-size: 13px; line-height: 1.55; }
+      .form-note { line-height: 1.6; }
+      .wish { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: start; padding: 10px; }
+      .wish .thumb { width: 56px; height: 56px; grid-row: 1 / span 2; }
+      .wish .badge { grid-column: 2; grid-row: 1; justify-self: start; }
+      .wish .txt { grid-column: 2; grid-row: 2; font-size: 13px; line-height: 1.6; }
+      .wish-no { display: inline; margin: 0 6px 0 0; }
       .bottom-nav {
         display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
         height: var(--nav-h); padding-bottom: env(safe-area-inset-bottom);
         background: var(--card); border-top: 1px solid #E2DED8; box-shadow: 0 -4px 16px rgba(52, 48, 46, 0.06);
       }
-      .bottom-nav a { text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-size: 14px; }
+      .bottom-nav a { text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-size: 11px; letter-spacing: 0.04em; white-space: nowrap; gap: 2px; }
+      .bottom-nav svg { width: 20px; height: 20px; }
       .bottom-nav a.active { color: var(--ink); font-weight: 600; }
     }
   </style>
@@ -244,12 +302,12 @@
   <header class="site-header">
     <a class="brand" href="#home">
       <img src="haruvesper.png" alt="">
-      <span class="brand-name"><b>HARUVESPER</b><small>HANDMADE DOLL WARDROBE</small></span>
+      <span class="brand-name"><b>HARUVESPER</b><small>Handmade Outfits for Your Little Friends.</small></span>
     </a>
     <nav class="top-nav" aria-label="主選單">
       <a href="#home" data-tab="home">Home</a>
       <a href="#wardrobe" data-tab="wardrobe">Wardrobe</a>
-      <a href="#wish" data-tab="wish">Wish Pool 許願池</a>
+      <a href="#wish" data-tab="wish">Wish Corner</a>
       <a href="#" class="shop-btn js-shop">Shop ↗</a>
     </nav>
   </header>
@@ -261,16 +319,13 @@
         <div class="hero">
           <div class="hero-text">
             <div class="eyebrow">ABOUT</div>
-            <h1>HARUVESPER</h1>
-            <p class="tagline">Hand-knitted outfits for your 10 cm friend.</p>
-            <div class="short-rule"></div>
             <h2 class="about-h">關於製作與交期</h2>
             <p class="tc">每一件娃衣都是利用工作與生活中的空檔，一件一件親手鉤織完成。</p>
             <p class="tc">因為製作時間有限，從開始製作到完成，通常需要約 1～2 個月的時間。</p>
             <p class="tc">謝謝你願意給手作多一點時間，我也會盡可能安排製作，希望能早一點讓作品送到你手中。</p>
             <div class="hero-actions">
-              <a href="#" class="btn solid js-shop">SHOP 賣場</a>
-              <a href="#wish" class="btn">MAKE A WISH 許願訂製</a>
+              <a href="#" class="btn solid js-shop"><span class="en-label">SHOP</span>賣場</a>
+              <a href="#wish" class="btn"><span class="en-label">MAKE A WISH</span>許願訂製</a>
             </div>
           </div>
           <div class="hero-img"><img id="heroImg" alt="HARUVESPER 的娃衣作品" referrerpolicy="no-referrer" hidden></div>
@@ -321,7 +376,7 @@
     <section id="tab-wish" class="tab" hidden>
       <div class="wrap" style="padding-top: 24px; padding-bottom: 72px">
         <div class="sec-head" style="margin-bottom: 8px">
-          <h1>Wish Pool <span class="sub">許願池・訂製</span></h1>
+          <h1>Wish Corner <span class="sub">許願池・訂製</span></h1>
           <div class="rule"></div>
         </div>
         <div class="intro">
@@ -330,16 +385,17 @@
           <p>製作期間，可以隨時在這裡查看目前的進度。謝謝你願意耐心等待，讓每一份小小的願望，都有時間慢慢實現。</p>
         </div>
  
-        <div class="stats">
-          <div class="stat"><small>NOW</small><span><i id="openLed" class="led"></i><span id="openText">開放許願中</span></span></div>
-          <div class="stat"><small>MAKING</small><span id="countText">讀取中…</span></div>
-          <div class="stat"><small>WAIT</small><span id="waitText"></span></div>
-        </div>
- 
-        <div class="steps">
-          <div class="step"><small>STEP 01</small><b>許願＋參考圖</b><span>填暱稱、上傳參考圖。顏色和特別在意的細節寫在留言裡。</span></div>
-          <div class="step"><small>STEP 02</small><b>評估・製作</b><span>照參考圖盡量做到接近。參考圖是實物時，會先私訊討論怎麼呈現。</span></div>
-          <div class="step"><small>STEP 03</small><b>完成・取貨</b><span>完成後狀態會更新，作品也會掛進 Wardrobe。</span></div>
+        <div class="process">
+          <div class="process-status">
+            <div class="ps"><small>NOW</small><span><i id="openLed" class="led"></i><span id="openText">開放許願中</span></span></div>
+            <div class="ps"><small>MAKING</small><span id="countText">讀取中…</span></div>
+            <div class="ps"><small>WAIT</small><span id="waitText"></span></div>
+          </div>
+          <ol class="timeline">
+            <li><i>1</i><div><b>許願＋參考圖</b><span>填暱稱、上傳參考圖。顏色和特別在意的細節寫在留言裡。</span></div></li>
+            <li><i>2</i><div><b>評估・製作</b><span>照參考圖盡量做到接近。參考圖是實物時，會先私訊討論怎麼呈現。</span></div></li>
+            <li><i>3</i><div><b>完成・取貨</b><span>完成後狀態會更新，作品也會掛進 Wardrobe。</span></div></li>
+          </ol>
         </div>
  
         <div class="narrow">
@@ -386,16 +442,15 @@
   </main>
  
   <footer class="site-footer">
-    <img src="haruvesper.png" alt="">
     <b>HARUVESPER</b>
-    <small>HANDMADE WITH LOVE · FOR LITTLE DREAMS</small>
+    <small>© 2026 HARUVESPER. All Rights Reserved.</small>
     <a href="https://www.instagram.com/haru.vesper" target="_blank" rel="noopener noreferrer">Instagram @haru.vesper</a>
   </footer>
  
   <nav class="bottom-nav" aria-label="主選單">
     <a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H14 V14 H10 V20 H3 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Home</a>
     <a href="#wardrobe" data-tab="wardrobe"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3 H20 V21 H4 Z M12 3 V21 M10 12 V13.5 M14 12 V13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Wardrobe</a>
-    <a href="#wish" data-tab="wish"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L14.6 9 L21 9.5 L16 13.6 L17.6 20 L12 16.5 L6.4 20 L8 13.6 L3 9.5 L9.4 9 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Wish Pool</a>
+    <a href="#wish" data-tab="wish"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L14.6 9 L21 9.5 L16 13.6 L17.6 20 L12 16.5 L6.4 20 L8 13.6 L3 9.5 L9.4 9 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Wish Corner</a>
   </nav>
  
   <!-- 全螢幕看圖 -->
@@ -419,7 +474,7 @@
     // ==========================================
     const CONFIG = {
       gasUrl: "https://script.google.com/macros/s/AKfycbxBScEcs_RbX11hhe5Un5sCVCrR2cSNMcq78dSR8rzjsdgpbnuCergPJmkgLSFUPRuy/exec",
-      shopUrl: "",              // 賣場網址，留空會顯示「之後開放」
+      shopUrl: "",              // 賣場網址（建議改在試算表「設定」分頁填，那邊的會蓋過這裡）
       wishOpen: true,           // 是否開放許願（false = 暫停接單）
       waitText: "新願望大約等 1～2 個月",
       newArrivalsCount: 4
@@ -468,21 +523,30 @@
     window.addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
  
     // ---------- 設定值套到畫面 ----------
-    document.querySelectorAll(".js-shop").forEach(a => {
-      if (CONFIG.shopUrl) {
-        a.href = CONFIG.shopUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
-      } else {
-        a.classList.add("disabled"); a.setAttribute("aria-disabled", "true");
-        a.textContent = a.classList.contains("btn") ? "SHOP 賣場（之後開放）" : "Shop（之後開放）";
-      }
-    });
-    $("openText").textContent = CONFIG.wishOpen ? "開放許願中" : "暫停許願";
-    $("openLed").classList.toggle("off", !CONFIG.wishOpen);
-    $("waitText").textContent = CONFIG.waitText;
-    if (!CONFIG.wishOpen) {
-      $("submitBtn").disabled = true;
-      $("submitBtn").textContent = "目前暫停許願";
+    // 先用上面 CONFIG 的值，等讀到試算表「設定」分頁後再更新
+    function applySettings() {
+      const shop = /^https:\/\/\S+$/i.test(CONFIG.shopUrl || "") ? CONFIG.shopUrl : "";
+      document.querySelectorAll(".js-shop").forEach(a => {
+        if (!a.dataset.label) a.dataset.label = a.innerHTML;
+        a.classList.toggle("disabled", !shop);
+        if (shop) {
+          a.href = shop; a.target = "_blank"; a.rel = "noopener noreferrer";
+          a.removeAttribute("aria-disabled");
+          a.innerHTML = a.dataset.label;
+        } else {
+          a.href = "#"; a.removeAttribute("target");
+          a.setAttribute("aria-disabled", "true");
+          if (a.classList.contains("btn")) a.innerHTML = '<span class="en-label">SHOP</span>賣場（之後開放）';
+          else a.textContent = "Shop（之後開放）";
+        }
+      });
+      $("openText").textContent = CONFIG.wishOpen ? "開放許願中" : "暫停許願";
+      $("openLed").classList.toggle("off", !CONFIG.wishOpen);
+      $("waitText").textContent = CONFIG.waitText;
+      $("submitBtn").disabled = !CONFIG.wishOpen;
+      $("submitBtn").textContent = CONFIG.wishOpen ? "SEND WISH ・ 送出願望" : "目前暫停許願";
     }
+    applySettings();
  
     // ---------- 衣櫥資料 ----------
     let products = [];
@@ -528,7 +592,15 @@
     }
     fetch(CONFIG.gasUrl + "?action=getHome")
       .then(r => r.json())
-      .then(d => { if (d && !Array.isArray(d)) setHero(safeUrl(d.home), true); })
+      .then(d => {
+        if (!d || Array.isArray(d)) return;
+        setHero(safeUrl(d.home), true);
+        // 試算表「設定」分頁（舊版 GAS 沒有這些欄位時維持 CONFIG 的值）
+        if (typeof d.shopUrl === "string") CONFIG.shopUrl = d.shopUrl;
+        if (typeof d.wishOpen === "boolean") CONFIG.wishOpen = d.wishOpen;
+        if (typeof d.waitText === "string" && d.waitText) CONFIG.waitText = d.waitText;
+        applySettings();
+      })
       .catch(() => {});
  
     function renderArrivals() {
@@ -710,10 +782,7 @@
       compressAndSend(file, userName, "@" + ig, comment, share, isPrivate);
     });
  
-    function resetBtn() {
-      $("submitBtn").disabled = false;
-      $("submitBtn").textContent = "SEND WISH ・ 送出願望";
-    }
+    function resetBtn() { applySettings(); }
  
     function compressAndSend(file, userName, ig, comment, share, isPrivate) {
       const reader = new FileReader();
@@ -790,6 +859,11 @@
  
     // ---------- 開啟時依網址停在對應分頁 ----------
     showTab(location.hash.slice(1) || "home", false);
+ 
+    // ---------- 可安裝到手機主畫面（PWA） ----------
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
   </script>
 </body>
  
