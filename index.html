@@ -1,886 +1,797 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="zh-Hant">
+ 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="no-referrer"> 
-  <title>HARUVESPER衣櫥</title>
-  <!-- 💡 網站 Icon 設定 -->
-  <link rel="icon" type="image/jpeg" href="haruvesper.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>HARUVESPER 衣櫥</title>
+  <meta name="description" content="HARUVESPER：娃娃的手作毛線娃衣，接單訂製。">
+  <link rel="icon" type="image/png" href="haruvesper.png">
   <link rel="apple-touch-icon" href="haruvesper.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+TC:wght@400;600&display=swap">
   <style>
-    body { font-family: "Microsoft JhengHei", Arial, sans-serif; background: #f8f9fa; padding: 15px; margin: 0; }
-    h2 { text-align: center; color: #333; margin-bottom: 20px; letter-spacing: 1px; font-size: 22px; }
-    
-    /* 💡 分頁導覽列樣式 */
-    .tab-nav {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
+    :root {
+      --bg: #F8F6F3;
+      --panel: #EEEBE6;
+      --card: #FCFBF9;
+      --line: #DEDAD4;
+      --line-strong: #CFCAC3;
+      --ink: #34302E;
+      --ink-2: #57524E;
+      --muted: #6F6A66;
+      --accent: #7A6A9A;
+      --accent-ink: #5E5180;
+      --serif-en: "Cormorant Garamond", "Noto Serif TC", serif;
+      --serif-tc: "Noto Serif TC", "Cormorant Garamond", serif;
+      --nav-h: 0px;
     }
-    .tab-btn {
-      background: #ffffff;
-      border: 1px solid #ddd;
-      padding: 8px 18px;
-      border-radius: 20px;
-      font-size: 14px;
-      font-weight: bold;
-      color: #666;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .tab-btn.active {
-      background: #333;
-      color: #fff;
-      border-color: #333;
-    }
-    
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr); 
-      gap: 12px; 
-      max-width: 1200px;
-      margin: 0 auto;
-      box-sizing: border-box;
-      width: 100%;
-    }
-    
-    @media (min-width: 600px) {
-      .grid {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 20px;
-      }
-    }
-    
-    .product-card { 
-      background: white; 
-      border-radius: 12px; 
-      padding: 8px; 
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); 
-      display: flex; 
-      flex-direction: column; 
-      box-sizing: border-box;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .swiper {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      height: auto; 
-      border-radius: 8px;
-      background: #f0f0f0; 
-      cursor: grab;
-      position: relative;
-      overflow: hidden;
-      list-style: none;
-      padding: 0;
-      z-index: 1;
-      user-select: none;
-    }
-    .swiper:active { cursor: grabbing; }
-
-    .swiper-wrapper { position: relative; width: 100%; height: 100%; z-index: 1; display: flex; transition-property: transform; box-sizing: content-box; }
-    .swiper-slide { flex-shrink: 0; width: 100%; height: 100%; position: relative; display: block; background: #f0f0f0; }
-
-    .swiper-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain; 
-      pointer-events: none;
-    }
-
-    .swiper-pagination {
-      position: absolute;
-      bottom: 8px;
-      left: 0;
-      width: 100%;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* 小圓點基本樣式 */
-    .swiper-pagination-dot {
-      width: 6px;
-      height: 6px;
-      background: rgba(0, 0, 0, 0.2);
-      border-radius: 50%;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.3s;
-    }
-
-    /* 當前選中圖片的圓點 */
-    .swiper-pagination-dot.active {
-      background: rgba(0, 0, 0, 0.65);
-      transform: scale(1.15);
-    }
-
-    @media (min-width: 600px) {
-      .swiper { aspect-ratio: auto; height: 300px; }
-      .product-card { padding: 15px; border-radius: 16px; }
-    }
-    
-    .product-info {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-top: 10px;
-      gap: 6px;
-      width: 100%;
-      box-sizing: border-box;
-    }
-    
-    .product-name {
-      font-size: 13px; 
-      font-weight: bold;
-      color: #222;
+ 
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
       margin: 0;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .product-price {
-      font-size: 12px; 
-      font-weight: 800;
-      color: #909090; 
-      margin: 0;
-      line-height: 1.2;
-      flex-shrink: 0;
-    }
-
-    .product-price::before {
-      content: "$";
-      font-size: 10px;
-      margin-right: 1px;
-    }
-
-    @media (min-width: 600px) {
-      .product-name { font-size: 16px; }
-      .product-price { font-size: 14px; }
-      .product-price::before { font-size: 12px; }
-      h2 { font-size: 28px; margin-bottom: 20px; }
-    }
-
-    /* 骨架屏載入動畫 */
-    .skeleton-box {
-      background: linear-gradient(90deg, #eff1f3 25%, #e2e4e7 37%, #eff1f3 63%);
-      background-size: 400% 100%;
-      animation: skeleton-loading 1.4s ease infinite;
-      border-radius: 4px;
-    }
-
-    @keyframes skeleton-loading {
-      0% { background-position: 100% 50%; }
-      100% { background-position: 0 50%; }
-    }
-
-    .loading-msg { text-align: center; font-size: 14px; color: #666; padding: 30px; grid-column: 1 / -1; }
-
-    /* 💡 需求單表單區域樣式 */
-    .form-group {
-      margin-bottom: 15px;
-    }
-    .form-group label {
-      display: block;
-      font-size: 14px;
-      font-weight: bold;
-      color: #333;
-      margin-bottom: 6px;
-    }
-    .form-group input[type="text"],
-    .form-group textarea,
-    .form-group input[type="file"] {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-size: 14px;
-      box-sizing: border-box;
-      font-family: inherit;
-    }
-    .form-group textarea {
-      resize: vertical;
-    }
-    .submit-btn {
-      width: 100%;
-      background: #333;
-      color: #fff;
-      border: none;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: bold;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-    .submit-btn:hover {
-      background: #555;
-    }
-    .submit-btn:disabled {
-      background: #ccc;
-      cursor: not-allowed;
-    }
-
-    /* 折疊選單樣式 */
-    .request-accordion {
-      background: #fff;
-      border-radius: 8px;
-      border: 1px solid #e0e0e0;
-      margin-bottom: 20px;
-      overflow: hidden;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .accordion-header {
-      padding: 14px 18px;
-      font-weight: bold;
-      cursor: pointer;
-      background-color: #f8f9fa;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      list-style: none;
-    }
-
-    .accordion-header::-webkit-details-marker {
-      display: none;
-    }
-
-    .request-accordion[open] .accordion-icon {
-      transform: rotate(180deg);
-    }
-
-    .accordion-content {
-      padding: 15px;
-      border-top: 1px solid #eee;
-    }
-
-    /* 需求列表與卡片樣式 */
-    .request-list-container {
-      max-width: 600px;
-      margin: 15px auto 0 auto;
-    }
-
-    .list-title {
-      font-size: 1.1rem;
-      margin-bottom: 12px;
-      color: #333;
-    }
-
-    .request-item {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      background: #fff;
-      padding: 12px;
-      border-radius: 8px;
-      border: 1px solid #eee;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-    }
-
-    .request-img-box {
-      width: 70px;
-      height: 70px;
-      flex-shrink: 0;
-      border-radius: 6px;
-      overflow: hidden;
-      background-color: #f0f0f0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .request-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .request-info {
-      flex-grow: 1;
-    }
-
-    .request-user-name {
-      font-weight: bold;
-      font-size: 0.9rem;
-      color: #333;
-      margin-bottom: 4px;
-    }
-
-    .request-comment-text {
-      font-size: 0.85rem;
-      color: #555;
-      line-height: 1.4;
-      word-break: break-all;
-    }
-
-    /* 💡 右上角彩色膠囊標籤 */
-    .status-badge {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      padding: 3px 10px;
-      font-size: 11px;
-      font-weight: bold;
-      border-radius: 20px;
-      line-height: 1.2;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-
-    .status-收到 {
-      background-color: #e9ecef;
-      color: #495057;
-      border: 1px solid #ced4da;
-    }
-
-    .status-製作中 {
-      background-color: #fff3cd;
-      color: #856404;
-      border: 1px solid #ffeeba;
-    }
-
-    .status-已完成待更新衣櫃 {
-      background-color: #d4edda;
-      color: #155724;
-      border: 1px solid #c3e6cb;
-    }
-
-    /* 💡 About 頁面樣式 */
-    .about-container {
-      max-width: 650px;
-      margin: 0 auto;
-      background: #ffffff;
-      padding: 25px 20px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-      box-sizing: border-box;
-    }
-
-    .about-header {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .about-avatar {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .about-title {
-      font-size: 20px;
-      font-weight: bold;
-      color: #333;
-      margin: 0 0 6px 0;
-    }
-
-    .about-subtitle {
-      font-size: 13px;
-      color: #888;
-      letter-spacing: 0.5px;
-    }
-
-    .about-section {
-      margin-bottom: 22px;
-    }
-
-    .about-section-title {
-      font-size: 15px;
-      font-weight: bold;
-      color: #222;
-      border-left: 3px solid #333;
-      padding-left: 8px;
-      margin-bottom: 10px;
-    }
-
-    .about-text {
-      font-size: 14px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--serif-en);
       line-height: 1.6;
-      color: #555;
-      margin: 0;
+      padding-bottom: var(--nav-h);
     }
-
-    .about-links {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 10px;
+    a { color: var(--ink); }
+    a:hover { color: var(--accent); }
+    img { display: block; max-width: 100%; }
+    [hidden] { display: none !important; }
+    button { font: inherit; color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .tc { font-family: var(--serif-tc); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+ 
+    /* ---------- 頁首 ---------- */
+    .site-header {
+      max-width: 1180px; margin: 0 auto; padding: 18px 24px;
+      display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between;
     }
-
-    .about-link-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 16px;
-      border-radius: 20px;
-      background: #f0f0f0;
-      color: #333;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: bold;
-      transition: all 0.2s ease;
+    .brand { text-decoration: none; display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 44px; height: 44px; border-radius: 10px; }
+    .brand-name { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name b { font-size: 26px; font-weight: 600; letter-spacing: 0.14em; }
+    .brand-name small { font-size: 11px; letter-spacing: 0.28em; color: var(--muted); }
+    .top-nav { display: flex; align-items: center; gap: 4px 28px; flex-wrap: wrap; font-size: 17px; }
+    .top-nav a { text-decoration: none; padding: 10px 0; border-bottom: 1.5px solid transparent; }
+    .top-nav a.active { border-bottom-color: var(--accent); }
+    .top-nav .shop-btn { padding: 9px 16px; border: 1px solid var(--accent); color: var(--accent-ink); font-size: 15px; }
+    .shop-btn.disabled { opacity: 0.6; pointer-events: none; }
+ 
+    /* ---------- 共用標題 ---------- */
+    .sec-head { display: flex; align-items: center; gap: 16px 20px; margin-bottom: 24px; flex-wrap: wrap; }
+    .sec-head h1, .sec-head h2 { margin: 0; font-weight: 500; white-space: nowrap; }
+    .sec-head h1 { font-size: 40px; }
+    .sec-head h2 { font-size: 32px; }
+    .sec-head .rule { flex: 1; min-width: 40px; height: 1px; background: var(--line); }
+    .sec-head .hint { font-family: var(--serif-tc); font-size: 14px; color: var(--muted); white-space: nowrap; }
+    .sec-head .more { text-decoration: none; font-size: 13px; letter-spacing: 0.18em; white-space: nowrap; padding: 10px 0; }
+    .sub { font-family: var(--serif-tc); font-size: 16px; font-weight: 400; }
+ 
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 12px 24px; text-decoration: none; cursor: pointer;
+      font-size: 14px; letter-spacing: 0.18em; border: 1px solid var(--ink); background: none;
     }
-
-    .about-link-btn:hover {
-      background: #333;
-      color: #fff;
+    .btn.solid { background: var(--ink); color: var(--bg); }
+    .btn.solid:hover { background: #4A4542; color: var(--bg); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+ 
+    /* ---------- 首頁 ---------- */
+    .hero { background: var(--panel); display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden; }
+    .hero-text {
+      flex: 1 1 380px; min-width: 0; padding: 48px 44px;
+      display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    }
+    .eyebrow { font-size: 13px; letter-spacing: 0.4em; color: var(--muted); }
+    .hero h1 { margin: 0; font-size: 52px; font-weight: 500; letter-spacing: 0.08em; line-height: 1.05; }
+    .hero .tagline { margin: 0; font-size: 20px; font-style: italic; color: var(--ink-2); }
+    .hero .short-rule { width: 120px; height: 1px; background: var(--line-strong); }
+    .hero p.tc { margin: 0; font-size: 15px; line-height: 1.9; color: var(--ink-2); }
+    .about-h { margin: 6px 0 0; font-family: var(--serif-tc); font-size: 17px; font-weight: 600; letter-spacing: 0.06em; }
+    .about-cols { display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 40px 0 16px; border-bottom: 1px solid var(--line); }
+    .about-cols > div { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+    .about-cols p { margin: 0; font-size: 15px; line-height: 1.9; color: var(--ink-2); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+    .hero-img { flex: 1.3 1 420px; min-width: 0; min-height: 340px; position: relative; background: #E6E2DC; }
+    .hero-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+ 
+    .arrivals { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
+    .arrival {
+      flex: 0 0 240px; scroll-snap-align: start; border: 0; padding: 0; background: none; text-align: left;
+      cursor: zoom-in; display: flex; flex-direction: column; gap: 10px;
+    }
+    .arrival img, .ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--panel); box-shadow: 0 6px 18px rgba(52, 48, 46, 0.08); }
+    .item-meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--serif-tc); font-size: 14px; }
+    .item-meta .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .item-meta .price { color: var(--muted); white-space: nowrap; }
+ 
+    /* ---------- 衣櫥 ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .chip { font-size: 17px; padding: 8px 18px; min-height: 44px; cursor: pointer; background: none; border: 1px solid var(--line-strong); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 24px; }
+    .card { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .slides { position: relative; }
+    .slides-track {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      aspect-ratio: 4 / 5; background: var(--panel); box-shadow: 0 6px 18px rgba(52, 48, 46, 0.08);
+    }
+    .slides-track::-webkit-scrollbar { display: none; }
+    .slides-track button { flex: 0 0 100%; scroll-snap-align: start; border: 0; padding: 0; background: none; cursor: zoom-in; }
+    .slides-track img { width: 100%; height: 100%; object-fit: cover; }
+    .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
+    .dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.7); box-shadow: 0 0 0 1px rgba(52, 48, 46, 0.25); }
+    .dots span.on { background: var(--accent); }
+    .cat-label { font-size: 12px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
+ 
+    /* ---------- 許願池 ---------- */
+    .narrow { max-width: 760px; margin: 0 auto; }
+    .intro p { margin: 0 0 6px; font-family: var(--serif-tc); font-size: 15px; line-height: 1.9; color: var(--ink-2); }
+    .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 40px; }
+    .stat { flex: 1 1 200px; background: var(--card); border: 1px solid #E5E1DB; padding: 16px 20px; display: flex; flex-direction: column; gap: 2px; }
+    .stat small { font-size: 13px; letter-spacing: 0.2em; color: var(--muted); }
+    .stat span { font-family: var(--serif-tc); font-size: 17px; display: flex; align-items: center; gap: 8px; }
+    .stat .led { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .stat .led.off { background: #B9B3AC; }
+    .steps { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 48px; }
+    .step { flex: 1 1 200px; min-width: 0; border-top: 1px solid var(--ink); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .step small { font-size: 13px; letter-spacing: 0.24em; color: var(--muted); }
+    .step b { font-family: var(--serif-tc); font-size: 17px; font-weight: 600; }
+    .step span { font-family: var(--serif-tc); font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+ 
+    .wish-form { background: var(--panel); padding: 28px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
+    .wish-form h2 { margin: 0; font-size: 28px; font-weight: 500; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label, .check label { font-family: var(--serif-tc); font-size: 14px; font-weight: 600; }
+    .field input[type="text"], .field textarea, .field input[type="file"] {
+      width: 100%; padding: 12px; border: 1px solid var(--line-strong); background: #fff;
+      font-family: var(--serif-tc); font-size: 16px; color: var(--ink); border-radius: 0;
+    }
+    .field textarea { resize: vertical; }
+    .check { display: flex; gap: 10px; align-items: flex-start; }
+    .check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent-ink); flex: none; }
+    .check label { font-weight: 400; line-height: 1.6; }
+    .form-note { margin: 0; font-family: var(--serif-tc); font-size: 13px; color: var(--ink-2); }
+    .form-msg { margin: 0; font-family: var(--serif-tc); font-size: 14px; min-height: 1em; }
+    .form-msg.ok { color: #2F5233; }
+    .form-msg.err { color: #9A2F2F; }
+ 
+    .wish-list { display: flex; flex-direction: column; gap: 12px; }
+    .wish { display: flex; gap: 16px; align-items: center; background: var(--card); border: 1px solid #E5E1DB; padding: 14px; }
+    .wish .thumb { width: 72px; height: 72px; flex: none; background: var(--panel); overflow: hidden; }
+    .wish .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .wish .txt { flex: 1; min-width: 0; font-family: var(--serif-tc); font-size: 14px; color: var(--ink-2); word-break: break-word; }
+    .wish-no { display: block; font-family: var(--serif-en); font-size: 13px; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 2px; }
+    .thumb.lock { display: flex; align-items: center; justify-content: center; color: var(--accent-ink); background: #EDE7F5; }
+    .ig-mask { color: var(--muted); font-family: var(--serif-en); letter-spacing: 0.04em; margin-left: 4px; }
+    .badge { font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .badge.s3 { background: #FCFBF9; color: #6F6A66; border: 1px dashed #CFCAC3; }
+    .badge.s0 { background: #ECE9E4; color: #4A4642; }
+    .badge.s1 { background: #EDE7F5; color: #4F4270; }
+    .badge.s2 { background: #E3EEE3; color: #2F5233; }
+ 
+    
+    .msg { text-align: center; font-family: var(--serif-tc); font-size: 14px; color: var(--muted); padding: 30px 0; width: 100%; }
+    .skeleton { background: linear-gradient(90deg, #EEEBE6 25%, #E4E0DA 37%, #EEEBE6 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
+    @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+ 
+    /* ---------- 頁尾 ---------- */
+    .site-footer {
+      background: var(--panel); border-top: 1px solid var(--line); padding: 28px 24px 32px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+    }
+    .site-footer img { width: 40px; height: 40px; border-radius: 9px; }
+    .site-footer b { font-size: 20px; letter-spacing: 0.2em; font-weight: 600; }
+    .site-footer small { font-size: 12px; letter-spacing: 0.24em; color: var(--muted); }
+    .site-footer a { font-size: 14px; color: var(--accent-ink); padding: 8px 0; }
+ 
+    /* ---------- 全螢幕看圖 ---------- */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 50; background: rgba(30, 28, 27, 0.95); color: #F8F6F3;
+      display: none; flex-direction: column; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    }
+    .lightbox.open { display: flex; }
+    .lb-top { display: flex; justify-content: space-between; align-items: center; font-size: 18px; letter-spacing: 0.1em; }
+    .icon-btn { width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #F8F6F3; }
+    .lb-main { flex: 1; min-height: 0; display: flex; align-items: center; gap: 12px; }
+    .lb-arrow { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(248, 246, 243, 0.7); background: none; cursor: pointer; color: #F8F6F3; display: flex; align-items: center; justify-content: center; }
+    .lb-track { flex: 1; min-width: 0; height: 100%; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .lb-track::-webkit-scrollbar { display: none; }
+    .lb-track div { flex: 0 0 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; }
+    .lb-track img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .lb-caption { text-align: center; font-family: var(--serif-tc); font-size: 15px; padding: 8px 0; }
+    .lb-thumbs { display: flex; justify-content: center; gap: 8px; overflow-x: auto; padding: 4px; }
+    .lb-thumbs button { flex: none; width: 52px; height: 52px; padding: 0; border: 2px solid transparent; background: rgba(248, 246, 243, 0.1); cursor: pointer; overflow: hidden; }
+    .lb-thumbs button.on { border-color: #F8F6F3; }
+    .lb-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+ 
+    /* ---------- 手機底部導覽 ---------- */
+    .bottom-nav { display: none; }
+    @media (max-width: 700px) {
+      :root { --nav-h: calc(68px + env(safe-area-inset-bottom)); }
+      .wrap { padding: 0 16px; }
+      .site-header { justify-content: center; padding: 16px; }
+      .top-nav { display: none; }
+      .hero-text { padding: 32px 20px; }
+      .hero h1 { font-size: 40px; }
+      .hero-img { min-height: 260px; order: -1; }
+      .sec-head h1 { font-size: 32px; }
+      .sec-head h2 { font-size: 26px; }
+      .arrival { flex-basis: 150px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+      .wish-form { padding: 20px; }
+      .lb-arrow { display: none; }
+      .bottom-nav {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        height: var(--nav-h); padding-bottom: env(safe-area-inset-bottom);
+        background: var(--card); border-top: 1px solid #E2DED8; box-shadow: 0 -4px 16px rgba(52, 48, 46, 0.06);
+      }
+      .bottom-nav a { text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-size: 14px; }
+      .bottom-nav a.active { color: var(--ink); font-weight: 600; }
     }
   </style>
-  <script>
-    !function(e,t){"object"==typeof exports&&"undefined"!=typeof module?module.exports=t():"function"==typeof define&&define.amd?define(t):(e="undefined"!=typeof globalThis?globalThis:e||self).Swiper=t()}(this,(function(){"use strict";return class{constructor(e,t={}){this.el=e,this.wrapper=e.querySelector(".swiper-wrapper"),this.slides=Array.from(e.querySelectorAll(".swiper-slide")),this.activeIndex=0,this.params=t,this.init()}
-    init(){if(this.slides.length<=1)return;this.pagination=this.el.querySelector(".swiper-pagination");this.createDots();this.startX=0,this.currentX=0,this.isDown=!1,this.isMoving=!1;
-    this.onMove=e=>this.dragMove(e.clientX);this.onEnd=()=>this.dragEnd();
-    
-    this.el.addEventListener("touchstart",(e=>{this.dragStart(e.touches[0].clientX);this.startY=e.touches[0].clientY;}),{passive:!0});
-    this.el.addEventListener("touchmove",(e=>{
-      if(!this.isDown)return;
-      const dx=e.touches[0].clientX-this.startX;
-      const dy=e.touches[0].clientY-this.startY;
-      if(!this.isMoving&&Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){this.isMoving=!0}
-      if(this.isMoving){if(e.cancelable)e.preventDefault();this.dragMove(e.touches[0].clientX);}
-    }),{passive:!1});
-    this.el.addEventListener("touchend",(()=>this.dragEnd()));
-    
-    this.el.addEventListener("mousedown",(e=>{e.preventDefault();this.dragStart(e.clientX);window.addEventListener("mousemove",this.onMove);window.addEventListener("mouseup",this.onEnd)}));
-    }
-    createDots(){this.slides.forEach((e,t)=>{const i=document.createElement("div");i.className="swiper-pagination-dot",0===t&&i.classList.add("active");i.addEventListener("click",(e)=>{e.stopPropagation();this.activeIndex=t;this.updatePosition()});this.pagination.appendChild(i)});this.dots=Array.from(this.pagination.querySelectorAll(".swiper-pagination-dot"))}
-    dragStart(e){this.startX=e;this.isDown=!0;this.isMoving=!1;this.wrapper.style.transition="none"}
-    dragMove(e){this.currentX=e;const t=this.currentX-this.startX,i=-this.activeIndex*this.el.getBoundingClientRect().width+t;this.wrapper.style.transform=`translateX(${i}px)`}
-    dragEnd(){window.removeEventListener("mousemove",this.onMove);window.removeEventListener("mouseup",this.onEnd);if(!this.isDown)return;this.isDown=!1;if(!this.isMoving){this.currentX=0;return}this.isMoving=!1;const e=this.currentX-this.startX;if(Math.abs(e)>40&&this.currentX!==0){if(e>0){if(this.activeIndex>0)this.activeIndex--}else{if(this.activeIndex<this.slides.length-1)this.activeIndex++}}this.updatePosition();this.currentX=0}
-    updatePosition(){const e=-this.activeIndex*100;this.wrapper.style.transform=`translateX(${e}%)`,this.wrapper.style.transition="transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)",this.updateDots()}
-    updateDots(){this.dots.forEach(((e,t)=>t===this.activeIndex?e.classList.add("active"):e.classList.remove("active")))}}}));
-  </script>
 </head>
-
+ 
 <body>
-  <!-- 💡 分頁按鈕頁籤 (包含 3 個分頁) -->
-  <div class="tab-nav">
-    <button class="tab-btn active" onclick="switchTab('gallery')">展示間</button>
-    <button class="tab-btn" onclick="switchTab('request')">許願池</button>
-    <button class="tab-btn" onclick="switchTab('about')">關於</button>
-  </div>
-
-  <!-- 分頁 1：展示間 -->
-  <div id="galleryTab">
-    <div id="gallery" class="grid"></div>
-  </div>
-
-  <!-- 分頁 2：需求單 -->
-  <div id="requestTab" style="display: none;">
-    
-    <!-- 1. 折疊式提交需求表單 -->
-    <details id="requestAccordion" class="request-accordion">
-      <summary class="accordion-header">
-        <span>➕ 新增願望</span>
-        <span class="accordion-icon">▼</span>
-      </summary>
-      <div class="accordion-content">
-        <div class="form-group">
-          <label for="requestUser">您的暱稱 *</label>
-          <input type="text" id="requestUser" placeholder="例如：Haru" maxlength="30" required>
+  <header class="site-header">
+    <a class="brand" href="#home">
+      <img src="haruvesper.png" alt="">
+      <span class="brand-name"><b>HARUVESPER</b><small>HANDMADE DOLL WARDROBE</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主選單">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#wardrobe" data-tab="wardrobe">Wardrobe</a>
+      <a href="#wish" data-tab="wish">Wish Pool 許願池</a>
+      <a href="#" class="shop-btn js-shop">Shop ↗</a>
+    </nav>
+  </header>
+ 
+  <main>
+    <!-- ========== 首頁 ========== -->
+    <section id="tab-home" class="tab">
+      <div class="wrap">
+        <div class="hero">
+          <div class="hero-text">
+            <div class="eyebrow">ABOUT</div>
+            <h1>HARUVESPER</h1>
+            <p class="tagline">Hand-knitted outfits for your 10 cm friend.</p>
+            <div class="short-rule"></div>
+            <h2 class="about-h">關於製作與交期</h2>
+            <p class="tc">每一件娃衣都是利用工作與生活中的空檔，一件一件親手鉤織完成。</p>
+            <p class="tc">因為製作時間有限，從開始製作到完成，通常需要約 1～2 個月的時間。</p>
+            <p class="tc">謝謝你願意給手作多一點時間，我也會盡可能安排製作，希望能早一點讓作品送到你手中。</p>
+            <div class="hero-actions">
+              <a href="#" class="btn solid js-shop">SHOP 賣場</a>
+              <a href="#wish" class="btn">MAKE A WISH 許願訂製</a>
+            </div>
+          </div>
+          <div class="hero-img"><img id="heroImg" alt="HARUVESPER 的娃衣作品" referrerpolicy="no-referrer" hidden></div>
         </div>
-        <div class="form-group">
-          <label for="requestComment">需求描述 / 留言</label>
-          <textarea id="requestComment" rows="3" maxlength="300" placeholder="可補充是給誰穿,顏色,件數..."></textarea>
-        </div>
-        <div class="form-group">
-          <label for="requestImage">上傳參考圖片 (必填) *</label>
-          <input type="file" id="requestImage" accept="image/*">
-        </div>
-        <button id="submitBtn" class="submit-btn" onclick="submitRequest()">送出願望</button>
       </div>
-    </details>
-
-    <!-- 2. 下方需求列表區塊 -->
-    <div class="request-list-container">
-      <h3 class="list-title">📋 願望清單</h3>
-      <div id="requestList" class="request-list">
-        <div class="loading-msg">讀取中...</div>
+ 
+      <div class="wrap">
+        <div class="about-cols">
+          <div>
+            <h2 class="about-h">關於手作品質</h2>
+            <p class="tc">手工製作無法保證每一件都完全相同。製作過程中可能會留下些微的手作痕跡、線頭，或因材料及拍攝光線而產生些許色差，這些都是手作作品的小小差異。</p>
+            <p class="tc">如果有特別在意的細節，或是有任何想法與建議，都很歡迎在許願時留言，或透過 <a href="https://www.instagram.com/haru.vesper" target="_blank" rel="noopener noreferrer" style="color: var(--accent-ink)">Instagram</a> 與我分享。</p>
+            <p class="tc">謝謝你的理解、包容與支持，也謝謝你喜歡這些親手製作的小作品。</p>
+          </div>
+          <div>
+            <h2 class="about-h">訂購與交付方式</h2>
+            <p class="tc">目前以預約訂製為主，暫無現貨販售。</p>
+            <p class="tc">作品完成後再與你確認交付方式與細節。</p>
+            <p class="tc">目前主要透過賣貨便超商取貨付款，也可透過共同朋友協助轉交。</p>
+          </div>
+        </div>
       </div>
+ 
+      <div class="wrap" style="padding-top: 24px; padding-bottom: 72px">
+        <div class="sec-head">
+          <h2>New Arrivals</h2>
+          <div class="rule"></div>
+          <a class="more" href="#wardrobe">VIEW ALL →</a>
+        </div>
+        <div id="arrivals" class="arrivals"></div>
+      </div>
+    </section>
+ 
+    <!-- ========== 衣櫥 ========== -->
+    <section id="tab-wardrobe" class="tab" hidden>
+      <div class="wrap" style="padding-top: 24px; padding-bottom: 72px">
+        <div class="sec-head" style="margin-bottom: 8px">
+          <h1>Wardrobe</h1>
+          <div class="rule"></div>
+        </div>
+        <p class="tc" style="margin: 0 0 20px; font-size: 15px; color: var(--ink-2)">所有做過的小衣服。左右滑看更多角度，點照片看大圖。</p>
+        <div id="chips" class="chips" role="group" aria-label="分類"></div>
+        <div id="grid" class="grid"></div>
+      </div>
+    </section>
+ 
+    <!-- ========== 許願池 ========== -->
+    <section id="tab-wish" class="tab" hidden>
+      <div class="wrap" style="padding-top: 24px; padding-bottom: 72px">
+        <div class="sec-head" style="margin-bottom: 8px">
+          <h1>Wish Pool <span class="sub">許願池・訂製</span></h1>
+          <div class="rule"></div>
+        </div>
+        <div class="intro">
+          <p>許願池開放給 Instagram 追蹤者使用。</p>
+          <p>歡迎留下你想要的娃衣款式與參考圖片，收到許願後，我會評估製作的可行性，並安排後續製作。</p>
+          <p>製作期間，可以隨時在這裡查看目前的進度。謝謝你願意耐心等待，讓每一份小小的願望，都有時間慢慢實現。</p>
+        </div>
+ 
+        <div class="stats">
+          <div class="stat"><small>NOW</small><span><i id="openLed" class="led"></i><span id="openText">開放許願中</span></span></div>
+          <div class="stat"><small>MAKING</small><span id="countText">讀取中…</span></div>
+          <div class="stat"><small>WAIT</small><span id="waitText"></span></div>
+        </div>
+ 
+        <div class="steps">
+          <div class="step"><small>STEP 01</small><b>許願＋參考圖</b><span>填暱稱、上傳參考圖。顏色和特別在意的細節寫在留言裡。</span></div>
+          <div class="step"><small>STEP 02</small><b>評估・製作</b><span>照參考圖盡量做到接近。參考圖是實物時，會先私訊討論怎麼呈現。</span></div>
+          <div class="step"><small>STEP 03</small><b>完成・取貨</b><span>完成後狀態會更新，作品也會掛進 Wardrobe。</span></div>
+        </div>
+ 
+        <div class="narrow">
+          <form id="wishForm" class="wish-form" novalidate>
+            <h2>Make a Wish <span class="sub">許一個願</span></h2>
+            <div class="field">
+              <label for="requestUser">您的暱稱 *</label>
+              <input type="text" id="requestUser" placeholder="例如：Haru" maxlength="30" autocomplete="nickname" required>
+            </div>
+            <div class="field">
+              <label for="requestIg">IG 帳號 *（只有我看得到）</label>
+              <input type="text" id="requestIg" placeholder="例如：@haru.vesper" maxlength="31" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+            </div>
+            <div class="field">
+              <label for="requestComment">需求描述／留言</label>
+              <textarea id="requestComment" rows="3" maxlength="300" placeholder="可補充顏色、件數、特別在意的細節…"></textarea>
+            </div>
+            <div class="field">
+              <label for="requestImage">參考圖片 *</label>
+              <input type="file" id="requestImage" accept="image/*" required>
+            </div>
+            <div class="check">
+              <input type="checkbox" id="requestPrivate">
+              <label for="requestPrivate">私密許願：清單上只顯示願望編號、部分 IG（例如 @ha***）和進度，不顯示留言和參考圖</label>
+            </div>
+            <div class="check">
+              <input type="checkbox" id="requestShare" checked>
+              <label for="requestShare">完成後，同意把成品照片放進衣櫥公開展示</label>
+            </div>
+            <button id="submitBtn" type="submit" class="btn solid">SEND WISH ・ 送出願望</button>
+            <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
+            <p class="form-note">IG 帳號只用來聯絡你，暱稱和 IG 都不會公開。送出後會拿到一個願望編號，用來在清單上找到自己的願望。送出後會立刻出現在下方清單，我確認後會更新狀態。</p>
+          </form>
+ 
+          <div class="sec-head" style="margin-bottom: 14px">
+            <h2>Wishes <span class="sub">願望清單</span></h2>
+            <div class="rule"></div>
+            </div>
+          <div id="requestList" class="wish-list"></div>
+ 
+        </div>
+      </div>
+    </section>
+  </main>
+ 
+  <footer class="site-footer">
+    <img src="haruvesper.png" alt="">
+    <b>HARUVESPER</b>
+    <small>HANDMADE WITH LOVE · FOR LITTLE DREAMS</small>
+    <a href="https://www.instagram.com/haru.vesper" target="_blank" rel="noopener noreferrer">Instagram @haru.vesper</a>
+  </footer>
+ 
+  <nav class="bottom-nav" aria-label="主選單">
+    <a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H14 V14 H10 V20 H3 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Home</a>
+    <a href="#wardrobe" data-tab="wardrobe"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3 H20 V21 H4 Z M12 3 V21 M10 12 V13.5 M14 12 V13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Wardrobe</a>
+    <a href="#wish" data-tab="wish"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L14.6 9 L21 9.5 L16 13.6 L17.6 20 L12 16.5 L6.4 20 L8 13.6 L3 9.5 L9.4 9 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Wish Pool</a>
+  </nav>
+ 
+  <!-- 全螢幕看圖 -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="作品照片">
+    <div class="lb-top">
+      <span id="lbCount">1 / 1</span>
+      <button type="button" class="icon-btn" id="lbClose" aria-label="關閉"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 L19 19 M19 5 L5 19" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
     </div>
-
-  </div>
-
-  <!-- 💡 分頁 3：關於 HARUVESPER -->
-  <div id="aboutTab" style="display: none;">
-    <div class="about-container">
-      <div class="about-header">
-        <img src="haruvesper.png" alt="HARUVESPER" class="about-avatar" onerror="this.style.display='none'">
-        <h3 class="about-title">HARUVESPER</h3>
-        <span class="about-subtitle"> </span>
-      </div>
-
-      <div class="about-section">
-        <div class="about-section-title">About</div>
-        <p class="about-text">
-          歡迎來到 HARUVESPER 的衣櫥！<br>
-          會盡力且用心完成每件作品, 但手工品無法做到每件一模一樣, 線頭、手作痕跡及色差都有存在的可能,感謝您的理解與支持。<br>
-          若有特別在意的細節,請務必留言或私訊溝通
-        </p>
-      </div>
-
-      <div class="about-section">
-        <div class="about-section-title">客製化與許願</div>
-        <p class="about-text">
-          「許願池」主要為開放常客使用,歡迎提交您的願望與參考圖片，將會在收到後進行評估與排單製作<br>
-           訂製服裝皆為現做,因此交貨時間較長,設立此平台方便您了解目前進度<br>
-           感謝您的耐心等待 
-        </p>
-      </div>
-
-      <div class="about-section">
-        <div class="about-section-title">聯繫方式</div>
-        <div class="about-links">
-          <p class="about-text">若需進一步溝通或是有任何建議,可以透過IG私訊,謝謝</p>
-          <a href="https://www.instagram.com/haru.vesper" target="_blank" rel="noopener noreferrer" class="about-link-btn">📷 Instagram</a>
-        </div>
-      </div>
+    <div class="lb-main">
+      <button type="button" class="lb-arrow" id="lbPrev" aria-label="上一張"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <div id="lbTrack" class="lb-track"></div>
+      <button type="button" class="lb-arrow" id="lbNext" aria-label="下一張"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     </div>
+    <div id="lbCaption" class="lb-caption"></div>
+    <div id="lbThumbs" class="lb-thumbs"></div>
   </div>
-
+ 
   <script>
-    const gasUrl = "https://script.google.com/macros/s/AKfycbxBScEcs_RbX11hhe5Un5sCVCrR2cSNMcq78dSR8rzjsdgpbnuCergPJmkgLSFUPRuy/exec";
-
+    // ==========================================
+    // 💡 設定：這幾行可以直接改，不用動其他程式
+    // ==========================================
+    const CONFIG = {
+      gasUrl: "https://script.google.com/macros/s/AKfycbxBScEcs_RbX11hhe5Un5sCVCrR2cSNMcq78dSR8rzjsdgpbnuCergPJmkgLSFUPRuy/exec",
+      shopUrl: "",              // 賣場網址，留空會顯示「之後開放」
+      wishOpen: true,           // 是否開放許願（false = 暫停接單）
+      waitText: "新願望大約等 1～2 個月",
+      newArrivalsCount: 4
+    };
+ 
+    // 許願池狀態（和試算表 E 欄寫法一致）
+    const STATUS = ["收到", "製作中", "已完成待更新衣櫃"];
+ 
     // 💡 安全：把文字跳脫，避免有人輸入 <script> 之類的程式碼被執行
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c =>
         ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
-
-    // 💡 安全：圖片網址只允許 https，避免 javascript: 之類的網址
+    // 💡 安全：圖片只接受 Google 雲端的 https 網址，其他網站的連結一律不顯示
+    const IMG_HOSTS = /(^|\.)(googleusercontent\.com|drive\.google\.com|docs\.google\.com|ggpht\.com)$/i;
     function safeUrl(u) {
       u = String(u || "").trim();
-      return /^https:\/\//i.test(u) ? u.replace(/"/g, "%22") : "";
+      let host = "";
+      try { const x = new URL(u); if (x.protocol === "https:") host = x.hostname; } catch (e) {}
+      return IMG_HOSTS.test(host) ? u.replace(/"/g, "%22") : "";
     }
-
-    // 💡 修改後的 switchTab 函式
-    function switchTab(tabName) {
-      const galleryTab = document.getElementById('galleryTab');
-      const requestTab = document.getElementById('requestTab');
-      const aboutTab = document.getElementById('aboutTab');
-      const btns = document.querySelectorAll('.tab-btn');
-
-      btns.forEach(btn => btn.classList.remove('active'));
-
-      // 隱藏所有分頁
-      galleryTab.style.display = 'none';
-      requestTab.style.display = 'none';
-      aboutTab.style.display = 'none';
-
-      if (tabName === 'gallery') {
-        galleryTab.style.display = 'block';
-        btns[0].classList.add('active');
-      } else if (tabName === 'request') {
-        requestTab.style.display = 'block';
-        btns[1].classList.add('active');
-        fetchRequestList(); // 切換到許願池時載入清單
-      } else if (tabName === 'about') {
-        aboutTab.style.display = 'block';
-        btns[2].classList.add('active');
+    function priceText(p) {
+      if (p === "" || p === null || p === undefined) return "價格請洽";
+      return /^\d+$/.test(String(p)) ? "NT$" + p : String(p);
+    }
+    const $ = id => document.getElementById(id);
+ 
+    // ---------- 分頁 ----------
+    const TABS = ["home", "wardrobe", "wish"];
+    const OLD_HASH = { gallery: "wardrobe", request: "wish", about: "home" }; // 舊網址也能用
+    let wishesLoaded = false;
+ 
+    function showTab(name, push) {
+      name = OLD_HASH[name] || name;
+      if (!TABS.includes(name)) name = "home";
+      TABS.forEach(t => { $("tab-" + t).hidden = t !== name; });
+      document.querySelectorAll("[data-tab]").forEach(a => {
+        const on = a.dataset.tab === name;
+        a.classList.toggle("active", on);
+        if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      if (name === "wish" && !wishesLoaded) fetchRequestList();
+      if (push !== false && location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
+ 
+    // ---------- 設定值套到畫面 ----------
+    document.querySelectorAll(".js-shop").forEach(a => {
+      if (CONFIG.shopUrl) {
+        a.href = CONFIG.shopUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+      } else {
+        a.classList.add("disabled"); a.setAttribute("aria-disabled", "true");
+        a.textContent = a.classList.contains("btn") ? "SHOP 賣場（之後開放）" : "Shop（之後開放）";
       }
-
-      // 💡 關鍵：更新網址的 Hash (如 #request、#about)
-      window.location.hash = tabName;
+    });
+    $("openText").textContent = CONFIG.wishOpen ? "開放許願中" : "暫停許願";
+    $("openLed").classList.toggle("off", !CONFIG.wishOpen);
+    $("waitText").textContent = CONFIG.waitText;
+    if (!CONFIG.wishOpen) {
+      $("submitBtn").disabled = true;
+      $("submitBtn").textContent = "目前暫停許願";
     }
-
-    // 初始化骨架屏 (顯示 6 個預設骨架卡片)
+ 
+    // ---------- 衣櫥資料 ----------
+    let products = [];
+    let activeCat = "全部";
+ 
     function renderSkeletons() {
-      const gallery = document.getElementById('gallery');
-      let skeletonHtml = '';
-      for (let i = 0; i < 6; i++) {
-        skeletonHtml += `
-          <div class="product-card">
-            <div class="swiper skeleton-box"></div>
-            <div class="product-info">
-              <div class="skeleton-box" style="width: 60%; height: 16px;"></div>
-              <div class="skeleton-box" style="width: 25%; height: 16px;"></div>
-            </div>
-          </div>
-        `;
-      }
-      gallery.innerHTML = skeletonHtml;
+      let a = "", g = "";
+      for (let i = 0; i < 4; i++) a += '<div class="arrival"><div class="ph skeleton"></div></div>';
+      for (let i = 0; i < 6; i++) g += '<div class="card"><div class="ph skeleton"></div></div>';
+      $("arrivals").innerHTML = a;
+      $("grid").innerHTML = g;
     }
-
     renderSkeletons();
-
-    // 載入展示間商品資料
-    fetch(gasUrl)
-      .then(response => response.json())
+ 
+    fetch(CONFIG.gasUrl)
+      .then(r => r.json())
       .then(data => {
-        renderProducts(data);
+        const list = Array.isArray(data) ? data : [];
+        products = list.map(p => ({
+          name: String(p.name || ""),
+          price: p.price,
+          category: String(p.category || "").trim(),
+          images: (Array.isArray(p.images) ? p.images : []).map(safeUrl).filter(Boolean)
+        })).filter(p => p.name && p.images.length);
+        if (!heroSet && products[0]) setHero(products[0].images[0], false); // 還沒有 HOME 圖時先用最新作品
+        renderArrivals();
+        renderChips();
+        renderGrid();
       })
-      .catch(error => {
-        console.error("衣櫥資料連線失敗:", error);
-        document.getElementById('gallery').innerHTML = '<div class="loading-msg">遇到一點問題，衣櫃連線失敗</div>';
+      .catch(err => {
+        console.error("衣櫥資料連線失敗:", err);
+        $("arrivals").innerHTML = '<div class="msg">遇到一點問題，衣櫥連線失敗</div>';
+        $("grid").innerHTML = '<div class="msg">遇到一點問題，衣櫥連線失敗</div>';
       });
-
-    function renderProducts(products) {
-      var gallery = document.getElementById('gallery');
-      gallery.innerHTML = '';
-      
-      if (!products || !Array.isArray(products) || products.length === 0) {
-        gallery.innerHTML = '<div class="loading-msg">目前可能出現錯誤，衣櫃空空如也</div>';
-        return;
-      }
-      
-      products.forEach(function(prod) {
-        var card = document.createElement('div');
-        card.className = 'product-card';
-        var slidesHtml = '';
-        
-        if (prod.images && Array.isArray(prod.images)) {
-          prod.images.forEach(function(imgUrl) {
-            var url = safeUrl(imgUrl);
-            if (!url) return;
-            slidesHtml += `<div class="swiper-slide"><img src="${url}" referrerpolicy="no-referrer" loading="lazy"></div>`;
-          });
-        }
-        
-        card.innerHTML = `
-          <div class="swiper">
-            <div class="swiper-wrapper">${slidesHtml}</div>
-            <div class="swiper-pagination"></div>
+ 
+    // 首頁大圖：讀雲端母資料夾最外層的 HOME 圖（舊版 GAS 沒有這個功能時，改用最新作品的照片）
+    let heroSet = false;
+    function setHero(url, fromHome) {
+      if (!url) return;
+      $("heroImg").src = url;
+      $("heroImg").hidden = false;
+      if (fromHome) heroSet = true;
+    }
+    fetch(CONFIG.gasUrl + "?action=getHome")
+      .then(r => r.json())
+      .then(d => { if (d && !Array.isArray(d)) setHero(safeUrl(d.home), true); })
+      .catch(() => {});
+ 
+    function renderArrivals() {
+      const box = $("arrivals");
+      if (!products.length) { box.innerHTML = '<div class="msg">衣櫥目前空空的</div>'; return; }
+      box.innerHTML = products.slice(0, CONFIG.newArrivalsCount).map((p, i) => `
+        <button type="button" class="arrival" data-i="${i}" aria-label="看 ${esc(p.name)} 的照片">
+          <img src="${p.images[0]}" alt="${esc(p.name)}" referrerpolicy="no-referrer" loading="lazy">
+          <span class="item-meta"><span class="name">${esc(p.name)}</span><span class="price">${esc(priceText(p.price))}</span></span>
+        </button>`).join("");
+      box.querySelectorAll(".arrival").forEach(b =>
+        b.addEventListener("click", () => openLightbox(products[+b.dataset.i], 0)));
+    }
+ 
+    function categories() {
+      const cats = [];
+      products.forEach(p => { const c = p.category || "其他"; if (!cats.includes(c)) cats.push(c); });
+      return cats;
+    }
+ 
+    function renderChips() {
+      const cats = categories();
+      const box = $("chips");
+      if (cats.length < 2) { box.innerHTML = ""; return; } // 沒有分類就不顯示篩選
+      box.innerHTML = ["全部", ...cats].map(c =>
+        `<button type="button" class="chip" aria-pressed="${c === activeCat}" data-cat="${esc(c)}">${esc(c === "全部" ? "All 全部" : c)}</button>`).join("");
+      box.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+        activeCat = b.dataset.cat;
+        renderChips();
+        renderGrid();
+      }));
+    }
+ 
+    function renderGrid() {
+      const box = $("grid");
+      const list = products.filter(p => activeCat === "全部" || (p.category || "其他") === activeCat);
+      if (!list.length) { box.innerHTML = '<div class="msg">衣櫥目前空空的</div>'; return; }
+      const showCat = categories().length > 1;
+      box.innerHTML = list.map((p, i) => `
+        <div class="card">
+          <div class="slides">
+            <div class="slides-track" data-i="${i}">
+              ${p.images.map((u, k) => `<button type="button" data-k="${k}" aria-label="看 ${esc(p.name)} 第 ${k + 1} 張大圖"><img src="${u}" alt="" referrerpolicy="no-referrer" loading="lazy"></button>`).join("")}
+            </div>
+            ${p.images.length > 1 ? `<div class="dots">${p.images.map((_, k) => `<span class="${k === 0 ? "on" : ""}"></span>`).join("")}</div>` : ""}
           </div>
-          <div class="product-info">
-            <div class="product-name" title="${esc(prod.name)}">${esc(prod.name)}</div>
-            <div class="product-price">${esc(prod.price)}</div>
-          </div>
-        `;
-        gallery.appendChild(card);
-        new Swiper(card.querySelector(".swiper"), { loop: false });
+          ${showCat ? `<span class="cat-label">${esc(p.category || "其他")}</span>` : ""}
+          <span class="item-meta"><span class="name">${esc(p.name)}</span><span class="price">${esc(priceText(p.price))}</span></span>
+        </div>`).join("");
+      box.querySelectorAll(".slides-track").forEach(track => {
+        const p = list[+track.dataset.i];
+        const dots = track.parentElement.querySelectorAll(".dots span");
+        track.addEventListener("scroll", () => {
+          const k = Math.round(track.scrollLeft / track.clientWidth);
+          dots.forEach((d, j) => d.classList.toggle("on", j === k));
+        }, { passive: true });
+        track.querySelectorAll("button").forEach(b =>
+          b.addEventListener("click", () => openLightbox(p, +b.dataset.k)));
       });
     }
-
-    // 💡 抓取需求清單
+ 
+    // ---------- 全螢幕看圖 ----------
+    let lbItem = null, lbIndex = 0, lastFocus = null;
+ 
+    function openLightbox(p, k) {
+      lbItem = p; lastFocus = document.activeElement;
+      $("lbTrack").innerHTML = p.images.map(u => `<div><img src="${u}" alt="${esc(p.name)}" referrerpolicy="no-referrer"></div>`).join("");
+      $("lbThumbs").innerHTML = p.images.length > 1 ? p.images.map((u, j) =>
+        `<button type="button" data-k="${j}" aria-label="第 ${j + 1} 張"><img src="${u}" alt="" referrerpolicy="no-referrer"></button>`).join("") : "";
+      $("lbThumbs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => goSlide(+b.dataset.k)));
+      $("lbCaption").textContent = p.name + "・" + priceText(p.price);
+      const multi = p.images.length > 1;
+      $("lbPrev").style.visibility = $("lbNext").style.visibility = multi ? "visible" : "hidden";
+      $("lightbox").classList.add("open");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => goSlide(k, true));
+      $("lbClose").focus();
+    }
+    function closeLightbox() {
+      $("lightbox").classList.remove("open");
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus();
+    }
+    function goSlide(k, instant) {
+      if (!lbItem) return;
+      const n = lbItem.images.length;
+      lbIndex = (k + n) % n;
+      const track = $("lbTrack");
+      track.scrollTo({ left: lbIndex * track.clientWidth, behavior: instant ? "auto" : "smooth" });
+      updateLb();
+    }
+    function updateLb() {
+      $("lbCount").textContent = (lbIndex + 1) + " / " + lbItem.images.length;
+      $("lbThumbs").querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === lbIndex));
+    }
+    $("lbTrack").addEventListener("scroll", () => {
+      if (!lbItem) return;
+      const t = $("lbTrack");
+      const k = Math.round(t.scrollLeft / t.clientWidth);
+      if (k !== lbIndex) { lbIndex = k; updateLb(); }
+    }, { passive: true });
+    $("lbPrev").addEventListener("click", () => goSlide(lbIndex - 1));
+    $("lbNext").addEventListener("click", () => goSlide(lbIndex + 1));
+    $("lbClose").addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", e => {
+      if (!$("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") goSlide(lbIndex - 1);
+      if (e.key === "ArrowRight") goSlide(lbIndex + 1);
+    });
+ 
+    // ---------- 許願池清單 ----------
     function fetchRequestList() {
-      const container = document.getElementById('requestList');
-      container.innerHTML = '<div class="loading-msg">載入中...</div>';
-      
-      fetch(gasUrl + "?action=getRequests")
-        .then(res => res.json())
-        .then(data => {
-          renderRequestList(data);
-        })
-        .catch(err => {
-          container.innerHTML = '<div class="loading-msg">願望讀取失敗</div>';
+      const box = $("requestList");
+      box.innerHTML = '<div class="msg">載入中…</div>';
+      fetch(CONFIG.gasUrl + "?action=getRequests")
+        .then(r => r.json())
+        .then(data => { wishesLoaded = true; renderRequestList(data); })
+        .catch(() => {
+          box.innerHTML = '<div class="msg">願望讀取失敗</div>';
+          $("countText").textContent = "—";
         });
     }
-
+ 
     function renderRequestList(items) {
-      const container = document.getElementById('requestList');
-      if (!container) return;
-      container.innerHTML = '';
-
-      if (!items || !Array.isArray(items) || items.length === 0) {
-        container.innerHTML = '<div class="loading-msg">目前願望都已實現</div>';
-        return;
-      }
-
-      // 只允許這三種狀態顯示標籤，其他一律不顯示
-      const allowedStatus = ["收到", "製作中", "已完成待更新衣櫃"];
-
-      // 倒序顯示最新需求
-      items.reverse().forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'request-item';
-
-        // 圖片區塊（網址經過檢查）
-        const imgUrl = safeUrl(item.imageUrl);
-        const imgHtml = imgUrl
-          ? `<div class="request-img-box"><img src="${imgUrl}" referrerpolicy="no-referrer" loading="lazy"></div>`
-          : '';
-
-        // 狀態膠囊標籤（只有 E 欄有填且屬於允許的字才會顯示）
-        const st = String(item.status || "").trim();
-        const statusHtml = allowedStatus.includes(st)
-          ? `<span class="status-badge status-${st}">${st}</span>`
-          : '';
-
-        // 💡 隱藏提交人姓名：request-info 內只保留留言內容（已跳脫）
-        div.innerHTML = `
-          ${imgHtml}
-          <div class="request-info">
-            <div class="request-comment-text">${esc(item.comment) || '無留言內容'}</div>
-          </div>
-          ${statusHtml}
-        `;
-
-        container.appendChild(div);
-      });
+      const box = $("requestList");
+      items = Array.isArray(items) ? items.slice().reverse() : [];
+      const count = [0, 0, 0];
+      items.forEach(it => { const st = String(it.status || "").trim(); const k = st ? STATUS.indexOf(st) : 0; if (k >= 0) count[k]++; }); // 狀態空白（待確認）也算排隊
+      $("countText").textContent = `製作中 ${count[1]} 件・排隊 ${count[0]} 件`;
+      if (!items.length) { box.innerHTML = '<div class="msg">目前願望都已實現</div>'; return; }
+      box.innerHTML = items.map(it => {
+        const img = safeUrl(it.imageUrl);
+        const st = String(it.status || "").trim() || "待確認";
+        const k = st === "待確認" ? 3 : STATUS.indexOf(st);
+        const no = String(it.no || "").trim();
+        const noHtml = no ? `<span class="wish-no">${esc(no)}</span>` : "";
+        if (it.private) {
+          return `<div class="wish private">
+            <div class="thumb lock"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11 V8 a5 5 0 0 1 10 0 V11 M5 11 H19 V21 H5 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+            <div class="txt">${noHtml}私密願望${it.igMask ? ` <span class="ig-mask">${esc(it.igMask)}</span>` : ""}</div>
+            ${k >= 0 ? `<span class="badge s${k}">${esc(st)}</span>` : ""}
+          </div>`;
+        }
+        return `<div class="wish">
+          <div class="thumb">${img ? `<img src="${img}" alt="參考圖" referrerpolicy="no-referrer" loading="lazy">` : ""}</div>
+          <div class="txt">${noHtml}${esc(it.comment) || "無留言內容"}</div>
+          ${k >= 0 ? `<span class="badge s${k}">${esc(st)}</span>` : ""}
+        </div>`;
+      }).join("");
     }
-
-    // 💡 需求單表單提交邏輯
-    function submitRequest() {
-      const userName = document.getElementById("requestUser").value.trim();
-      const comment = document.getElementById("requestComment").value.trim();
-      const fileInput = document.getElementById("requestImage");
-      const submitBtn = document.getElementById("submitBtn");
-      const file = fileInput.files[0];
-
-      if (!userName) {
-        alert("請填寫許願人暱稱");
-        return;
-      }
-
-      if (!file) {
-        alert("請上傳一張參考圖片！");
-        return;
-      }
-
-      // 原圖上限（會自動壓縮，但太大的原檔會讓手機瀏覽器吃力）
-      if (file.size > 15 * 1024 * 1024) {
-        alert("圖片檔案過大，請選擇 15MB 以內的照片！");
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.innerText = "上傳中...";
-
-      compressAndSend(file, userName, comment);
+ 
+    // ---------- 送出願望 ----------
+    function setMsg(text, type) {
+      const m = $("formMsg");
+      m.textContent = text;
+      m.className = "form-msg" + (type ? " " + type : "");
     }
-
-    // 壓縮圖片到 500KB 以內並傳送
-    function compressAndSend(file, userName, comment) {
-      const submitBtn = document.getElementById("submitBtn");
+ 
+    $("wishForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (!CONFIG.wishOpen) return;
+      const userName = $("requestUser").value.trim();
+      const ig = $("requestIg").value.trim().replace(/^@+/, "");
+      const comment = $("requestComment").value.trim();
+      const file = $("requestImage").files[0];
+      const share = $("requestShare").checked;
+      const isPrivate = $("requestPrivate").checked;
+ 
+      if (!userName) { setMsg("請填寫暱稱", "err"); $("requestUser").focus(); return; }
+      if (!/^[A-Za-z0-9._]{1,30}$/.test(ig)) { setMsg("請填寫正確的 IG 帳號（英文、數字、. 或 _）", "err"); $("requestIg").focus(); return; }
+      if (!file) { setMsg("請上傳一張參考圖片", "err"); $("requestImage").focus(); return; }
+      if (file.size > 15 * 1024 * 1024) { setMsg("圖片太大了，請選 15MB 以內的照片", "err"); return; }
+ 
+      const btn = $("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "上傳中…";
+      setMsg("");
+      compressAndSend(file, userName, "@" + ig, comment, share, isPrivate);
+    });
+ 
+    function resetBtn() {
+      $("submitBtn").disabled = false;
+      $("submitBtn").textContent = "SEND WISH ・ 送出願望";
+    }
+ 
+    function compressAndSend(file, userName, ig, comment, share, isPrivate) {
       const reader = new FileReader();
-
-      reader.onload = function (e) {
+      reader.onload = e => {
         const img = new Image();
-        img.onload = async function () {
+        img.onload = async () => {
           try {
-            const compressedData = await compressToTarget(img, 500 * 1024);
+            const data = await compressToTarget(img, 500 * 1024);
             const newName = file.name.replace(/\.[^.]+$/, "") + ".jpg";
-            sendDataToGAS(userName, comment, compressedData, newName);
+            sendDataToGAS(userName, ig, comment, share, isPrivate, data, newName);
           } catch (err) {
-            submitBtn.disabled = false;
-            submitBtn.innerText = "送出願望";
-            alert("圖片壓縮失敗，請換一張圖片試試。");
+            resetBtn();
+            setMsg("圖片壓縮失敗，請換一張圖片試試", "err");
           }
         };
-        img.onerror = function () {
-          submitBtn.disabled = false;
-          submitBtn.innerText = "送出願望";
-          alert("無法讀取這張圖片，請換一張。");
-        };
+        img.onerror = () => { resetBtn(); setMsg("無法讀取這張圖片，請換一張", "err"); };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
-
-    // 逐步降低品質 / 縮小尺寸，直到 <= maxBytes
+ 
+    // 逐步降低品質／縮小尺寸，直到 <= maxBytes
     function compressToTarget(img, maxBytes) {
       return new Promise((resolve, reject) => {
-        let maxSide = 1600; // 長邊上限
-        let quality = 0.9;
-
+        let maxSide = 1600, quality = 0.9;
         const attempt = () => {
           const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-          const w = Math.round(img.width * scale);
-          const h = Math.round(img.height * scale);
-
+          const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
           const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
+          canvas.width = w; canvas.height = h;
           const ctx = canvas.getContext("2d");
           ctx.fillStyle = "#fff"; // PNG 透明背景轉 JPEG 會變黑，先鋪白底
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
-
           canvas.toBlob(blob => {
             if (!blob) return reject(new Error("toBlob failed"));
-
             if (blob.size <= maxBytes) {
               const fr = new FileReader();
-              fr.onload = () => resolve(fr.result); // data:image/jpeg;base64,...
+              fr.onload = () => resolve(fr.result);
               fr.readAsDataURL(blob);
               return;
             }
-
-            if (quality > 0.5) {
-              quality -= 0.1;                       // 先降品質
-            } else if (maxSide > 480) {
-              maxSide = Math.round(maxSide * 0.85); // 再縮尺寸
-              quality = 0.75;
-            } else {
-              return reject(new Error("cannot reach target size"));
-            }
+            if (quality > 0.5) quality -= 0.1;
+            else if (maxSide > 480) { maxSide = Math.round(maxSide * 0.85); quality = 0.75; }
+            else return reject(new Error("cannot reach target size"));
             attempt();
           }, "image/jpeg", quality);
         };
-
         attempt();
       });
     }
-
-    function sendDataToGAS(userName, comment, fileData, fileName) {
-      const submitBtn = document.getElementById("submitBtn");
-
-      fetch(gasUrl, {
+ 
+    function sendDataToGAS(userName, ig, comment, share, isPrivate, fileData, fileName) {
+      fetch(CONFIG.gasUrl, {
         method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify({
-          userName: userName,
-          comment: comment,
-          fileData: fileData,
-          fileName: fileName
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ userName, ig, comment, share, private: isPrivate, fileData, fileName })
+      })
+        .then(r => r.json())
+        .then(data => {
+          resetBtn();
+          if (data.status === "success") {
+            setMsg(data.no
+              ? `願望已送出！你的願望編號是 ${data.no}，請記下來，可以在下方清單找到你的願望。`
+              : "願望已送出！已經出現在下方清單了。", "ok");
+            $("wishForm").reset();
+            fetchRequestList();
+          } else {
+            setMsg("送出失敗：" + (data.message || "請稍後再試"), "err");
+          }
         })
-      })
-      .then(res => res.json())
-      .then(data => {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "送出願望";
-
-        if (data.status === "success") {
-          alert("願望已成功送出！");
-          document.getElementById("requestUser").value = "";
-          document.getElementById("requestComment").value = "";
-          document.getElementById("requestImage").value = "";
-          
-          document.getElementById("requestAccordion").removeAttribute("open");
-          fetchRequestList();
-        } else {
-          alert("送出失敗：" + data.message);
-        }
-      })
-      .catch(err => {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "送出願望";
-        alert("發送失敗，請稍後再試。");
-      });
+        .catch(() => { resetBtn(); setMsg("送出失敗，請稍後再試", "err"); });
     }
-
-    // 💡 頁面重新整理/載入時自動讀取網址 Hash 並停留在對應分頁
-    window.addEventListener('DOMContentLoaded', () => {
-      // 取得網址的 # 後面名稱 (移除 # 號)
-      const currentHash = window.location.hash.replace('#', '');
-      
-      // 如果 Hash 屬於 valid 的分頁，就切換過去，否則預設走 gallery
-      if (currentHash === 'request' || currentHash === 'about' || currentHash === 'gallery') {
-        switchTab(currentHash);
-      } else {
-        switchTab('gallery');
-      }
-    });
+ 
+    // ---------- 開啟時依網址停在對應分頁 ----------
+    showTab(location.hash.slice(1) || "home", false);
   </script>
 </body>
-
+ 
 </html>
+ 
