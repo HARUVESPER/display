@@ -404,6 +404,9 @@
       .sec-head.list-head { margin-bottom: 10px; }
       .page-intro { margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
     }
+ 
+    /* 防止直接右鍵／長按／拖曳存圖（只能擋一般操作，擋不了截圖） */
+    img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   </style>
 </head>
  
@@ -445,15 +448,15 @@
         <div class="about-cols">
           <div>
             <h2 class="about-h">關於手作品質</h2>
-            <p class="tc">手工製作無法每一件都完全相同。製作過程中可能會留下些微的手作痕跡、線頭，或因材料及拍攝光線而產生些許色差，這些都是手作作品的小小差異。</p>
+            <p class="tc">手工製作無法保證每一件都完全相同。製作過程中可能會留下些微的手作痕跡、線頭，或因材料及拍攝光線而產生些許色差，這些都是手作作品的小小差異。</p>
             <p class="tc">如果有特別在意的細節，或是有任何想法與建議，都很歡迎在許願時留言，或透過 <a href="https://www.instagram.com/haru.vesper" target="_blank" rel="noopener noreferrer" style="color: var(--accent-ink)">Instagram</a> 與我分享。</p>
             <p class="tc">謝謝你的理解、包容與支持，也謝謝你喜歡這些親手製作的小作品。</p>
           </div>
           <div>
             <h2 class="about-h">訂購與交付方式</h2>
-            <p class="tc">目前以預約訂製為主。</p>
-            <p class="tc">作品完成後再與你確認交付方式。</p>
-            <p class="tc">主要透過賣貨便超商取貨付款，也可透過共同朋友協助轉交。</p>
+            <p class="tc">目前以預約訂製為主，暫無現貨販售。</p>
+            <p class="tc">作品完成後再與你確認交付方式與細節。</p>
+            <p class="tc">目前主要透過賣貨便超商取貨付款，也可透過共同朋友協助轉交。</p>
           </div>
         </div>
       </div>
@@ -475,7 +478,7 @@
           <h1>Wardrobe</h1>
           <div class="rule"></div>
         </div>
-        <p class="tc page-intro">服裝展示。左右滑看更多，點照片可放大。</p>
+        <p class="tc page-intro">所有做過的小衣服。左右滑看更多角度，點照片看大圖。</p>
         <div id="chips" class="chips" role="group" aria-label="分類"></div>
         <div id="grid" class="grid"></div>
       </div>
@@ -502,8 +505,8 @@
           </div>
           <ol class="timeline">
             <li><i>1</i><div><b>許願＋參考圖</b><span>填暱稱、上傳參考圖。顏色和特別在意的細節寫在留言裡。</span></div></li>
-            <li><i>2</i><div><b>評估・製作</b><span>照參考圖盡量做到接近。參考圖是實物時，會先私訊討論怎麼呈現&報價。</span></div></li>
-            <li><i>3</i><div><b>完成・取貨</b><span>完成後狀態會會與您聯繫下單出貨。</span></div></li>
+            <li><i>2</i><div><b>評估・製作</b><span>照參考圖盡量做到接近。參考圖是實物時，會先私訊討論怎麼呈現。</span></div></li>
+            <li><i>3</i><div><b>完成・取貨</b><span>完成後狀態會更新，成品會放進衣櫥展示。</span></div></li>
           </ol>
         </div>
  
@@ -520,7 +523,7 @@
             </div>
             <div class="field">
               <label for="requestComment">需求描述／留言</label>
-              <textarea id="requestComment" rows="3" maxlength="300" placeholder="可補充顏色、件數、特別在意的細節、是哪位小朋友要穿…"></textarea>
+              <textarea id="requestComment" rows="3" maxlength="300" placeholder="可補充顏色、件數、特別在意的細節…"></textarea>
             </div>
             <div class="field">
               <label for="requestImage">參考圖片 *</label>
@@ -532,11 +535,11 @@
             </div>
             <div class="check">
               <input type="checkbox" id="requestShare" autocomplete="off">
-              <label for="requestShare">完成後成品照片會放進衣櫥公開展示,若不同意公開展示,請在此勾選,謝謝</label>
+              <label for="requestShare">完成後成品照片會放進衣櫥公開展示,若不同意公開請在此勾選,謝謝</label>
             </div>
             <button id="submitBtn" type="submit" class="btn solid">SEND WISH ・ 送出願望</button>
             <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
-            <p class="form-note">每款娃娃的身形略有不同,娃衣預設以10cm娃通用尺寸製作。如果頭圍比較大,歡迎提供尺寸,方便調整版型。<br> 若非10cm娃，則請盡量提供娃娃的詳細尺寸（如身高、頭圍、胸圍、腰圍等），以便評估是否能做。<br>暱稱和 IG 皆不會公開。願望送出後會產生一個編號，方便在清單上確認進度。<br>願望送出後會立刻出現在下方清單，待我確認後才會更新狀態。</p>
+            <p class="form-note">IG 帳號只用來聯絡，暱稱和 IG 都不會公開。送出後會拿到一個願望編號，用來在清單上找到自己的願望。送出後會立刻出現在下方清單，我確認後會更新狀態。</p>
           </form>
  
           <div class="sec-head list-head">
@@ -590,7 +593,7 @@
     };
  
     // 許願池狀態（和試算表 E 欄寫法一致）
-    const STATUS = ["收到", "製作中", "已完成"];
+    const STATUS = ["收到", "製作中", "已完成待更新衣櫃"];
  
     // 💡 安全：把文字跳脫，避免有人輸入 <script> 之類的程式碼被執行
     function esc(s) {
@@ -645,8 +648,8 @@
         } else {
           a.href = "#"; a.removeAttribute("target");
           a.setAttribute("aria-disabled", "true");
-          if (a.classList.contains("btn")) a.innerHTML = '<span class="en-label">SHOP</span>賣場';
-          else a.textContent = "Shop";
+          if (a.classList.contains("btn")) a.innerHTML = '<span class="en-label">SHOP</span>賣場（之後開放）';
+          else a.textContent = "Shop（之後開放）";
         }
       });
       $("openText").textContent = CONFIG.wishOpen ? "開放許願中" : "暫停許願";
@@ -965,6 +968,10 @@
         })
         .catch(() => { resetBtn(); setMsg("送出失敗，請稍後再試", "err"); });
     }
+ 
+    // ---------- 防止右鍵、長按、拖曳存圖 ----------
+    document.addEventListener("contextmenu", e => { if (e.target.closest("img, .slides, .hero-img, .lightbox, .arrival, .wish .thumb")) e.preventDefault(); });
+    document.addEventListener("dragstart", e => { if (e.target.closest("img")) e.preventDefault(); });
  
     // ---------- 開啟時依網址停在對應分頁 ----------
     showTab(location.hash.slice(1) || "home", false);
