@@ -407,6 +407,18 @@
  
     /* 防止直接右鍵／長按／拖曳存圖（只能擋一般操作，擋不了截圖） */
     img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+ 
+    /* ---------- 作品照片浮水印（watermark.png 疊在照片上，不影響點擊和滑動） ---------- */
+    .wm-box { position: relative; display: block; }
+    .wm-box::after, .slides::after, .lb-wm {
+      content: ""; position: absolute; pointer-events: none; z-index: 2;
+      background: url("watermark.png") center / contain no-repeat;
+      opacity: 0.85; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+    .wm-box::after { left: 50%; bottom: 7%; width: 42%; aspect-ratio: 429 / 66; transform: translateX(-50%); }
+    .slides::after { left: 50%; bottom: 26px; width: 42%; aspect-ratio: 429 / 66; transform: translateX(-50%); }
+    .lb-track div { position: relative; }
+    .lb-wm { transform: translate(-50%, -100%); aspect-ratio: 429 / 66; }
   </style>
 </head>
  
@@ -720,7 +732,7 @@
       if (!products.length) { box.innerHTML = '<div class="msg">衣櫥目前空空的</div>'; return; }
       box.innerHTML = products.slice(0, CONFIG.newArrivalsCount).map((p, i) => `
         <button type="button" class="arrival" data-i="${i}" aria-label="看 ${esc(p.name)} 的照片">
-          <img src="${p.images[0]}" alt="${esc(p.name)}" referrerpolicy="no-referrer" loading="lazy">
+          <span class="wm-box"><img src="${p.images[0]}" alt="${esc(p.name)}" referrerpolicy="no-referrer" loading="lazy"></span>
           <span class="item-meta"><span class="name">${esc(p.name)}</span><span class="price">${esc(priceText(p.price))}</span></span>
         </button>`).join("");
       box.querySelectorAll(".arrival").forEach(b =>
@@ -779,7 +791,10 @@
  
     function openLightbox(p, k) {
       lbItem = p; lastFocus = document.activeElement;
-      $("lbTrack").innerHTML = p.images.map(u => `<div><img src="${u}" alt="${esc(p.name)}" referrerpolicy="no-referrer"></div>`).join("");
+      $("lbTrack").innerHTML = p.images.map(u => `<div><img src="${u}" alt="${esc(p.name)}" referrerpolicy="no-referrer"><span class="lb-wm"></span></div>`).join("");
+      $("lbTrack").querySelectorAll("img").forEach(img => {
+        if (img.complete) placeWatermark(img); else img.addEventListener("load", () => placeWatermark(img));
+      });
       $("lbThumbs").innerHTML = p.images.length > 1 ? p.images.map((u, j) =>
         `<button type="button" data-k="${j}" aria-label="第 ${j + 1} 張"><img src="${u}" alt="" referrerpolicy="no-referrer"></button>`).join("") : "";
       $("lbThumbs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => goSlide(+b.dataset.k)));
@@ -788,9 +803,18 @@
       $("lbPrev").style.visibility = $("lbNext").style.visibility = multi ? "visible" : "hidden";
       $("lightbox").classList.add("open");
       document.body.style.overflow = "hidden";
-      requestAnimationFrame(() => goSlide(k, true));
+      requestAnimationFrame(() => { $("lbTrack").querySelectorAll("img").forEach(placeWatermark); goSlide(k, true); });
       $("lbClose").focus();
     }
+    // 大圖的浮水印：放在照片本身的下方中間（照片大小會隨螢幕變）
+    function placeWatermark(img) {
+      const wm = img.nextElementSibling;
+      if (!wm || !img.offsetWidth) return;
+      wm.style.width = Math.round(img.offsetWidth * 0.36) + "px";
+      wm.style.left = (img.offsetLeft + img.offsetWidth / 2) + "px";
+      wm.style.top = (img.offsetTop + img.offsetHeight * 0.95) + "px";
+    }
+    window.addEventListener("resize", () => $("lbTrack").querySelectorAll("img").forEach(placeWatermark));
     function closeLightbox() {
       $("lightbox").classList.remove("open");
       document.body.style.overflow = "";
