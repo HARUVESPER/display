@@ -295,6 +295,115 @@
       .bottom-nav svg { width: 20px; height: 20px; }
       .bottom-nav a.active { color: var(--ink); font-weight: 600; }
     }
+ 
+    /* ---------- 整體縮小（字、行距、邊距） ---------- */
+    body { line-height: 1.5; }
+    .site-header { padding: 14px 24px; }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; }
+    .brand-name b { font-size: 22px; }
+    .top-nav { font-size: 15px; gap: 4px 22px; }
+    .top-nav .shop-btn { padding: 7px 14px; font-size: 14px; }
+    .sec-head { margin-bottom: 18px; }
+    .sec-head h1 { font-size: 32px; }
+    .sec-head h2 { font-size: 26px; }
+    .sub { font-size: 14px; }
+    .btn { min-height: 42px; padding: 10px 20px; font-size: 13px; }
+    .hero-text { padding: 36px 36px; gap: 12px; }
+    .hero p.tc, .about-cols p, .intro p { font-size: 14px; line-height: 1.75; }
+    .about-h { font-size: 16px; }
+    .about-cols { gap: 20px 40px; padding: 28px 0 12px; }
+    .about-cols > div { gap: 8px; }
+    .hero-img { min-height: 300px; }
+    .arrivals { gap: 18px; }
+    .arrival { flex-basis: 210px; gap: 8px; }
+    .item-meta { font-size: 13px; }
+    .grid { gap: 24px 18px; }
+    .card { gap: 8px; }
+    .process { margin: 18px 0 30px; }
+    .ps { padding: 10px 16px; }
+    .ps > span { font-size: 14px; }
+    .timeline { padding: 18px 20px 20px; }
+    .timeline b { font-size: 15px; }
+    .timeline span { font-size: 13px; line-height: 1.6; }
+    .wish-form { padding: 22px; gap: 12px; margin-bottom: 30px; }
+    .wish-form h2 { font-size: 24px; }
+    .field { gap: 4px; }
+    .field label, .check label { font-size: 13px; }
+    .field input[type="text"], .field textarea, .field input[type="file"] { padding: 9px 11px; font-size: 15px; }
+    .wish-list { gap: 10px; }
+    .wish { padding: 10px; gap: 12px; }
+    .wish .thumb { width: 60px; height: 60px; }
+    .wish .txt { font-size: 13px; }
+    .site-footer { padding: 20px 24px 24px; gap: 4px; }
+    .site-footer b { font-size: 16px; }
+ 
+    @media (max-width: 700px) {
+      body { line-height: 1.5; }
+      .wrap { padding: 0 14px; }
+      .site-header { padding: 10px 14px; }
+      .brand { gap: 10px; }
+      .brand img { width: 34px; height: 34px; border-radius: 8px; }
+      .brand-name b { font-size: 18px; }
+      .brand-name small { font-size: 9px; margin-top: 2px; }
+      .hero-img { min-height: 220px; }
+      .hero-text { padding: 20px 16px; gap: 10px; }
+      .eyebrow { font-size: 11px; }
+      .hero p.tc, .about-cols p, .intro p { font-size: 13px; line-height: 1.65; }
+      .about-h { font-size: 15px; margin-top: 2px; }
+      .about-cols { gap: 18px; padding: 20px 0 10px; }
+      .hero-actions .btn { min-height: 40px; font-size: 13px; padding: 8px; }
+      .sec-head { margin-bottom: 12px; gap: 10px 14px; }
+      .sec-head h1 { font-size: 22px; }
+      .sec-head h2 { font-size: 19px; }
+      .sec-head .sub { font-size: 12px; }
+      .sec-head .more { font-size: 12px; }
+      .arrivals { gap: 10px; padding-bottom: 8px; }
+      .arrival { flex-basis: 42%; }
+      .item-meta { font-size: 12px; }
+      .grid { gap: 18px 12px; }
+      .chips { margin-bottom: 16px; gap: 6px; }
+      .chip { font-size: 13px; padding: 4px 12px; min-height: 32px; }
+      .process { margin: 12px 0 18px; }
+      .ps { padding: 8px 12px; }
+      .ps small { font-size: 11px; }
+      .ps > span { font-size: 13px; }
+      .timeline { gap: 12px; padding: 12px 12px 14px; }
+      .timeline li { gap: 10px; }
+      .timeline li::before { top: 26px; bottom: -12px; left: 12px; }
+      .timeline i { width: 24px; height: 24px; font-size: 11px; }
+      .timeline b { font-size: 14px; }
+      .timeline span { font-size: 12px; line-height: 1.55; }
+      .wish-form { padding: 14px 12px; gap: 10px; margin-bottom: 20px; }
+      .wish-form h2 { font-size: 19px; }
+      .field label { font-size: 13px; }
+      .field input[type="text"], .field textarea, .field input[type="file"] { padding: 8px 10px; font-size: 15px; }
+      .check { gap: 8px; }
+      .check input { width: 18px; height: 18px; }
+      .check label { font-size: 12px; line-height: 1.5; }
+      .form-note { font-size: 12px; line-height: 1.55; }
+      .wish-list { gap: 8px; }
+      .wish { padding: 8px; column-gap: 10px; grid-template-columns: 48px minmax(0, 1fr); }
+      .wish .thumb { width: 48px; height: 48px; }
+      .wish .txt { font-size: 12px; line-height: 1.5; }
+      .wish-no { font-size: 11px; }
+      .badge { font-size: 11px; padding: 2px 8px; }
+      .site-footer { padding: 16px 14px 18px; }
+      .site-footer b { font-size: 15px; }
+      .site-footer small { font-size: 11px; }
+      .site-footer a { font-size: 12px; padding: 4px 0; }
+    }
+ 
+    /* 原本寫在標籤裡的間距，改成這裡統一控制 */
+    .page-pad { padding-top: 24px; padding-bottom: 72px; }
+    .sec-head.tight { margin-bottom: 8px; }
+    .sec-head.list-head { margin-bottom: 14px; }
+    .page-intro { margin: 0 0 20px; font-size: 14px; color: var(--ink-2); line-height: 1.75; }
+    @media (max-width: 700px) {
+      .page-pad { padding-top: 16px; padding-bottom: 40px; }
+      .sec-head.tight { margin-bottom: 6px; }
+      .sec-head.list-head { margin-bottom: 10px; }
+      .page-intro { margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
+    }
   </style>
 </head>
  
@@ -349,7 +458,7 @@
         </div>
       </div>
  
-      <div class="wrap" style="padding-top: 24px; padding-bottom: 72px">
+      <div class="wrap page-pad">
         <div class="sec-head">
           <h2>New Arrivals</h2>
           <div class="rule"></div>
@@ -361,12 +470,12 @@
  
     <!-- ========== 衣櫥 ========== -->
     <section id="tab-wardrobe" class="tab" hidden>
-      <div class="wrap" style="padding-top: 24px; padding-bottom: 72px">
-        <div class="sec-head" style="margin-bottom: 8px">
+      <div class="wrap page-pad">
+        <div class="sec-head tight">
           <h1>Wardrobe</h1>
           <div class="rule"></div>
         </div>
-        <p class="tc" style="margin: 0 0 20px; font-size: 15px; color: var(--ink-2)">所有做過的小衣服。左右滑看更多角度，點照片看大圖。</p>
+        <p class="tc page-intro">所有做過的小衣服。左右滑看更多角度，點照片看大圖。</p>
         <div id="chips" class="chips" role="group" aria-label="分類"></div>
         <div id="grid" class="grid"></div>
       </div>
@@ -374,8 +483,8 @@
  
     <!-- ========== 許願池 ========== -->
     <section id="tab-wish" class="tab" hidden>
-      <div class="wrap" style="padding-top: 24px; padding-bottom: 72px">
-        <div class="sec-head" style="margin-bottom: 8px">
+      <div class="wrap page-pad">
+        <div class="sec-head tight">
           <h1>Wish Corner <span class="sub">許願池・訂製</span></h1>
           <div class="rule"></div>
         </div>
@@ -394,7 +503,7 @@
           <ol class="timeline">
             <li><i>1</i><div><b>許願＋參考圖</b><span>填暱稱、上傳參考圖。顏色和特別在意的細節寫在留言裡。</span></div></li>
             <li><i>2</i><div><b>評估・製作</b><span>照參考圖盡量做到接近。參考圖是實物時，會先私訊討論怎麼呈現。</span></div></li>
-            <li><i>3</i><div><b>完成・取貨</b><span>完成後狀態會更新，作品也會掛進 Wardrobe。</span></div></li>
+            <li><i>3</i><div><b>完成・取貨</b><span>完成後狀態會更新，成品會放進衣櫥展示。</span></div></li>
           </ol>
         </div>
  
@@ -422,7 +531,7 @@
               <label for="requestPrivate">私密許願：清單上只顯示願望編號、部分 IG（例如 @ha***）和進度，不顯示留言和參考圖</label>
             </div>
             <div class="check">
-              <input type="checkbox" id="requestShare" checked>
+              <input type="checkbox" id="requestShare" autocomplete="off">
               <label for="requestShare">完成後成品照片會放進衣櫥公開展示,若不同意公開請在此勾選,謝謝</label>
             </div>
             <button id="submitBtn" type="submit" class="btn solid">SEND WISH ・ 送出願望</button>
@@ -430,7 +539,7 @@
             <p class="form-note">IG 帳號只用來聯絡，暱稱和 IG 都不會公開。送出後會拿到一個願望編號，用來在清單上找到自己的願望。送出後會立刻出現在下方清單，我確認後會更新狀態。</p>
           </form>
  
-          <div class="sec-head" style="margin-bottom: 14px">
+          <div class="sec-head list-head">
             <h2>Wishes <span class="sub">願望清單</span></h2>
             <div class="rule"></div>
             </div>
@@ -868,4 +977,3 @@
 </body>
  
 </html>
- 
