@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
- 
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -30,7 +30,7 @@
       --serif-tc: "Noto Sans TC", sans-serif;
       --nav-h: 0px;
     }
- 
+
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
@@ -49,7 +49,7 @@
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
     .tc { font-family: var(--serif-tc); }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
- 
+
     /* ---------- 頁首 ---------- */
     .site-header {
       max-width: 1180px; margin: 0 auto; padding: 18px 24px;
@@ -65,7 +65,10 @@
     .top-nav a.active { border-bottom-color: var(--accent); }
     .top-nav .shop-btn { padding: 9px 16px; border: 1px solid var(--accent); color: var(--accent-ink); font-size: 15px; }
     .shop-btn.disabled { opacity: 0.6; pointer-events: none; }
- 
+    /* 讀到試算表設定之前，賣場按鈕先隱形佔位，不顯示可能錯的狀態 */
+    .js-shop.pending { visibility: hidden; }
+    .led.pending { visibility: hidden; }
+
     /* ---------- 共用標題 ---------- */
     .sec-head { display: flex; align-items: center; gap: 16px 20px; margin-bottom: 24px; flex-wrap: wrap; }
     .sec-head h1, .sec-head h2 { margin: 0; font-weight: 500; white-space: nowrap; }
@@ -75,7 +78,7 @@
     .sec-head .hint { font-family: var(--serif-tc); font-size: 14px; color: var(--muted); white-space: nowrap; }
     .sec-head .more { text-decoration: none; font-size: 13px; letter-spacing: 0.18em; white-space: nowrap; padding: 10px 0; }
     .sub { font-family: var(--serif-tc); font-size: 16px; font-weight: 400; }
- 
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       min-height: 48px; padding: 12px 24px; text-decoration: none; cursor: pointer;
@@ -84,7 +87,7 @@
     .btn.solid { background: var(--ink); color: var(--bg); }
     .btn.solid:hover { background: #4A4542; color: var(--bg); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
- 
+
     /* ---------- 首頁 ---------- */
     .hero { background: var(--panel); display: flex; flex-wrap: wrap; align-items: stretch; overflow: hidden; }
     .hero-text {
@@ -104,7 +107,7 @@
     .hero-actions .btn { flex: 0 1 auto; text-align: center; white-space: nowrap; letter-spacing: 0.1em; padding: 12px 20px; }
     .hero-img { flex: 1.3 1 420px; min-width: 0; min-height: 340px; position: relative; background: #E6E2DC; }
     .hero-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
- 
+
     .arrivals { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; scrollbar-width: thin; }
     .arrival {
       flex: 0 0 240px; min-width: 0; scroll-snap-align: start; border: 0; padding: 0; background: none; text-align: left;
@@ -114,7 +117,7 @@
     .item-meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--serif-tc); font-size: 14px; }
     .item-meta .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
     .item-meta .price { color: var(--muted); white-space: nowrap; }
- 
+
     /* ---------- 衣櫥 ---------- */
     .chips { display: flex; flex-wrap: nowrap; gap: 8px; margin-bottom: 24px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .chips::-webkit-scrollbar { display: none; }
@@ -134,7 +137,7 @@
     .dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.7); box-shadow: 0 0 0 1px rgba(52, 48, 46, 0.25); }
     .dots span.on { background: var(--accent); }
     .cat-label { font-size: 12px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; }
- 
+
     /* ---------- 許願池 ---------- */
     .narrow { max-width: 760px; margin: 0 auto; }
     .intro p { margin: 0 0 6px; font-family: var(--serif-tc); font-size: 15px; line-height: 1.9; color: var(--ink-2); }
@@ -158,7 +161,7 @@
     .timeline li div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .timeline b { font-family: var(--serif-tc); font-size: 16px; font-weight: 500; }
     .timeline span { font-family: var(--serif-tc); font-size: 14px; color: var(--ink-2); line-height: 1.7; }
- 
+
     .wish-form { background: var(--panel); padding: 28px; display: flex; flex-direction: column; gap: 16px; margin-bottom: 40px; }
     .wish-form h2 { margin: 0; font-size: 28px; font-weight: 500; }
     .field { display: flex; flex-direction: column; gap: 6px; }
@@ -175,7 +178,7 @@
     .form-msg { margin: 0; font-family: var(--serif-tc); font-size: 14px; min-height: 1em; }
     .form-msg.ok { color: #2F5233; }
     .form-msg.err { color: #9A2F2F; }
- 
+
     .wish-list { display: flex; flex-direction: column; gap: 12px; }
     .wish { display: flex; gap: 16px; align-items: center; background: var(--card); border: 1px solid #E5E1DB; padding: 14px; }
     .wish .thumb { width: 72px; height: 72px; flex: none; background: var(--panel); overflow: hidden; }
@@ -189,12 +192,12 @@
     .badge.s0 { background: #ECE9E4; color: #4A4642; }
     .badge.s1 { background: #EDE7F5; color: #4F4270; }
     .badge.s2 { background: #E3EEE3; color: #2F5233; }
- 
+
     
     .msg { text-align: center; font-family: var(--serif-tc); font-size: 14px; color: var(--muted); padding: 30px 0; width: 100%; }
     .skeleton { background: linear-gradient(90deg, #EEEBE6 25%, #E4E0DA 37%, #EEEBE6 63%); background-size: 400% 100%; animation: sk 1.4s ease infinite; }
     @keyframes sk { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
- 
+
     /* ---------- 頁尾 ---------- */
     .site-footer {
       background: var(--panel); border-top: 1px solid var(--line); padding: 28px 24px 32px;
@@ -204,7 +207,7 @@
     .site-footer b { font-size: 18px; letter-spacing: 0.2em; font-weight: 600; }
     .site-footer small { font-size: 12px; letter-spacing: 0.06em; color: var(--muted); }
     .site-footer a { font-size: 14px; color: var(--accent-ink); padding: 8px 0; }
- 
+
     /* ---------- 全螢幕看圖 ---------- */
     .lightbox {
       position: fixed; inset: 0; z-index: 50; background: rgba(30, 28, 27, 0.95); color: #F8F6F3;
@@ -224,7 +227,7 @@
     .lb-thumbs button { flex: none; width: 52px; height: 52px; padding: 0; border: 2px solid transparent; background: rgba(248, 246, 243, 0.1); cursor: pointer; overflow: hidden; }
     .lb-thumbs button.on { border-color: #F8F6F3; }
     .lb-thumbs img { width: 100%; height: 100%; object-fit: cover; }
- 
+
     /* ---------- 手機底部導覽 ---------- */
     .bottom-nav { display: none; }
     @media (max-width: 700px) {
@@ -240,7 +243,7 @@
       .arrival { flex-basis: 150px; }
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
       .lb-arrow { display: none; }
- 
+
       /* 手機：文字與間距收緊 */
       body { line-height: 1.55; }
       .brand-name b { font-size: 22px; letter-spacing: 0.1em; }
@@ -261,7 +264,7 @@
       .arrival { flex-basis: 46%; }
       .arrival .item-meta, .card .item-meta { flex-direction: column; gap: 0; }
       .item-meta { font-size: 13px; }
- 
+
       /* 手機：許願頁 */
       .intro p { font-size: 14px; line-height: 1.75; margin-bottom: 4px; }
       .process { margin: 16px 0 24px; }
@@ -295,7 +298,7 @@
       .bottom-nav svg { width: 20px; height: 20px; }
       .bottom-nav a.active { color: var(--ink); font-weight: 600; }
     }
- 
+
     /* ---------- 整體縮小（字、行距、邊距） ---------- */
     body { line-height: 1.5; }
     .site-header { padding: 14px 24px; }
@@ -336,7 +339,7 @@
     .wish .txt { font-size: 13px; }
     .site-footer { padding: 20px 24px 24px; gap: 4px; }
     .site-footer b { font-size: 16px; }
- 
+
     @media (max-width: 700px) {
       body { line-height: 1.5; }
       .wrap { padding: 0 14px; }
@@ -392,7 +395,7 @@
       .site-footer small { font-size: 11px; }
       .site-footer a { font-size: 12px; padding: 4px 0; }
     }
- 
+
     /* 原本寫在標籤裡的間距，改成這裡統一控制 */
     .page-pad { padding-top: 24px; padding-bottom: 72px; }
     .sec-head.tight { margin-bottom: 8px; }
@@ -404,10 +407,10 @@
       .sec-head.list-head { margin-bottom: 10px; }
       .page-intro { margin-bottom: 14px; font-size: 13px; line-height: 1.65; }
     }
- 
+
     /* 防止直接右鍵／長按／拖曳存圖（只能擋一般操作，擋不了截圖） */
     img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
- 
+
     /* ---------- 作品照片浮水印（watermark.png 疊在照片上，不影響點擊和滑動） ---------- */
     .wm-box { position: relative; display: block; }
     .wm-box::after, .slides::after, .lb-wm {
@@ -419,9 +422,88 @@
     .slides::after { left: 50%; bottom: 26px; width: 42%; aspect-ratio: 429 / 66; transform: translateX(-50%); }
     .lb-track div { position: relative; }
     .lb-wm { transform: translate(-50%, -100%); aspect-ratio: 429 / 66; }
+
+    /* ==========================================================
+       UI 動畫（都很輕，系統設定「減少動態效果」時會自動關掉）
+       ========================================================== */
+    :root { --ease: cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+    /* 顏色、底線變化慢慢過渡 */
+    a, .btn, .chip, .lb-thumbs button, .bottom-nav a {
+      transition: color 0.3s var(--ease), background-color 0.3s var(--ease), border-color 0.3s var(--ease), opacity 0.3s var(--ease);
+    }
+    .btn:not(:disabled):active, .chip:active { transform: translateY(1px); }
+    .btn:not(.solid):not(:disabled):hover { background: rgba(122, 106, 154, 0.07); border-color: var(--accent-ink); color: var(--accent-ink); }
+    .chip:not([aria-pressed="true"]):hover { border-color: var(--accent); color: var(--accent-ink); }
+
+    /* 上方選單：底線從中間展開 */
+    .top-nav a[data-tab] { position: relative; border-bottom: 0; }
+    .top-nav a[data-tab]::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 1.5px; background: var(--accent);
+      transform: scaleX(0); opacity: 0.5; transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+    }
+    .top-nav a[data-tab]:hover::after { transform: scaleX(1); }
+    .top-nav a[data-tab].active::after { transform: scaleX(1); opacity: 1; }
+
+    /* 手機底部選單：目前分頁的圖示輕輕浮起 */
+    .bottom-nav svg { transition: transform 0.35s var(--ease); }
+    .bottom-nav a.active svg { transform: translateY(-2px); }
+
+    /* 切換分頁：整頁淡入、微微上移 */
+    .tab.enter { animation: tabIn 0.55s var(--ease) both; }
+    @keyframes tabIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    /* 捲動到才浮現（JS 有跑起來才會先藏起來，網路慢也不會整塊空白） */
+    .anim .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .anim .reveal.in { opacity: 1; transform: none; }
+
+    /* 首頁大圖：載入後慢慢淡入、輕微拉近 */
+    .hero-img img:not([hidden]) { animation: heroIn 1.4s var(--ease) both; }
+    @keyframes heroIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+
+    /* 作品照片：載好才淡入，不會一塊一塊跳出來 */
+    .anim .wm-box img, .anim .slides-track img, .anim .wish .thumb img, .anim .lb-track img, .anim .lb-thumbs img {
+      opacity: 0; transition: opacity 0.6s var(--ease), transform 0.7s var(--ease);
+    }
+    .anim .wm-box img.loaded, .anim .slides-track img.loaded, .anim .wish .thumb img.loaded, .anim .lb-track img.loaded { opacity: 1; }
+    .anim .lb-thumbs img.loaded { opacity: 0.6; }
+    .anim .lb-thumbs button.on img.loaded, .anim .lb-thumbs button:hover img.loaded { opacity: 1; }
+
+    /* 滑鼠移到作品上：照片輕輕放大（手機沒有 hover，不會觸發） */
+    .wm-box, .slides-track button { overflow: hidden; }
+    @media (hover: hover) {
+      .arrival:hover .wm-box img, .slides-track button:hover img { transform: scale(1.04); }
+      .arrival:hover .name, .card:hover .name { color: var(--accent-ink); }
+    }
+    .item-meta .name { transition: color 0.3s var(--ease); }
+
+    /* 照片下方圓點：目前這張拉長成小膠囊 */
+    .dots span { transition: width 0.35s var(--ease), background-color 0.35s var(--ease); }
+    .dots span.on { width: 14px; border-radius: 3px; }
+
+    /* 全螢幕看圖：淡入淡出，照片從稍小放大 */
+    .lightbox { display: flex; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s; }
+    .lightbox.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.35s var(--ease), visibility 0s; }
+    .lightbox .lb-main, .lightbox .lb-caption, .lightbox .lb-thumbs { transition: transform 0.45s var(--ease), opacity 0.45s var(--ease); }
+    .lightbox:not(.open) .lb-main { transform: scale(0.96); opacity: 0; }
+    .lightbox:not(.open) .lb-caption, .lightbox:not(.open) .lb-thumbs { transform: translateY(8px); opacity: 0; }
+    .lb-arrow, .icon-btn { transition: background-color 0.3s var(--ease), transform 0.3s var(--ease); }
+    .lb-arrow:hover { background: rgba(248, 246, 243, 0.12); }
+    .icon-btn:hover { transform: rotate(90deg); }
+
+    /* 送出願望後的訊息：淡入 */
+    .form-msg.ok, .form-msg.err { animation: msgIn 0.45s var(--ease) both; }
+    @keyframes msgIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+    /* 系統設定「減少動態效果」：全部改成直接顯示 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+      .anim .reveal { opacity: 1; transform: none; }
+      .arrival:hover .wm-box img, .slides-track button:hover img, .icon-btn:hover { transform: none; }
+    }
   </style>
 </head>
- 
+
 <body>
   <header class="site-header">
     <a class="brand" href="#home">
@@ -432,10 +514,10 @@
       <a href="#home" data-tab="home">Home</a>
       <a href="#wardrobe" data-tab="wardrobe">Wardrobe</a>
       <a href="#wish" data-tab="wish">Wish Corner</a>
-      <a href="#" class="shop-btn js-shop">Shop ↗</a>
+      <a href="#" class="shop-btn js-shop pending" aria-hidden="true" tabindex="-1">Shop ↗</a>
     </nav>
   </header>
- 
+
   <main>
     <!-- ========== 首頁 ========== -->
     <section id="tab-home" class="tab">
@@ -448,14 +530,14 @@
             <p class="tc">因為製作時間有限，從開始製作到完成，通常需要約 1～2 個月的時間。</p>
             <p class="tc">謝謝你願意給手作多一點時間，我也會盡可能安排製作，希望能早一點讓作品送到你手中。</p>
             <div class="hero-actions">
-              <a href="#" class="btn solid js-shop"><span class="en-label">SHOP</span>賣場</a>
+              <a href="#" class="btn solid js-shop pending" aria-hidden="true" tabindex="-1"><span class="en-label">SHOP</span>賣場</a>
               <a href="#wish" class="btn"><span class="en-label">MAKE A WISH</span>許願訂製</a>
             </div>
           </div>
-          <div class="hero-img"><img id="heroImg" alt="HARUVESPER 的娃衣作品" referrerpolicy="no-referrer" hidden></div>
+          <div class="hero-img skeleton" id="heroBox"><img id="heroImg" alt="HARUVESPER 的娃衣作品" referrerpolicy="no-referrer" hidden></div>
         </div>
       </div>
- 
+
       <div class="wrap">
         <div class="about-cols">
           <div>
@@ -472,7 +554,7 @@
           </div>
         </div>
       </div>
- 
+
       <div class="wrap page-pad">
         <div class="sec-head">
           <h2>New Arrivals</h2>
@@ -482,7 +564,7 @@
         <div id="arrivals" class="arrivals"></div>
       </div>
     </section>
- 
+
     <!-- ========== 衣櫥 ========== -->
     <section id="tab-wardrobe" class="tab" hidden>
       <div class="wrap page-pad">
@@ -495,7 +577,7 @@
         <div id="grid" class="grid"></div>
       </div>
     </section>
- 
+
     <!-- ========== 許願池 ========== -->
     <section id="tab-wish" class="tab" hidden>
       <div class="wrap page-pad">
@@ -508,10 +590,10 @@
           <p>歡迎留下你想要的娃衣款式與參考圖片，收到許願後，我會評估製作的可行性，並安排後續製作。</p>
           <p>製作期間，可以隨時在這裡查看目前的進度。謝謝你願意耐心等待，讓每一份小小的願望，都有時間慢慢實現。</p>
         </div>
- 
+
         <div class="process">
           <div class="process-status">
-            <div class="ps"><small>NOW</small><span><i id="openLed" class="led"></i><span id="openText">開放許願中</span></span></div>
+            <div class="ps"><small>NOW</small><span><i id="openLed" class="led pending"></i><span id="openText">讀取中…</span></span></div>
             <div class="ps"><small>MAKING</small><span id="countText">讀取中…</span></div>
             <div class="ps"><small>WAIT</small><span id="waitText"></span></div>
           </div>
@@ -521,7 +603,7 @@
             <li><i>3</i><div><b>完成・取貨</b><span>完成後狀態會更新，成品會放進衣櫥展示。</span></div></li>
           </ol>
         </div>
- 
+
         <div class="narrow">
           <form id="wishForm" class="wish-form" novalidate>
             <h2>Make a Wish <span class="sub">許一個願</span></h2>
@@ -553,30 +635,30 @@
             <p id="formMsg" class="form-msg" role="status" aria-live="polite"></p>
             <p class="form-note">IG 帳號只用來聯絡，暱稱和 IG 都不會公開。送出後會拿到一個願望編號，用來在清單上找到自己的願望。送出後會立刻出現在下方清單，我確認後會更新狀態。</p>
           </form>
- 
+
           <div class="sec-head list-head">
             <h2>Wishes <span class="sub">願望清單</span></h2>
             <div class="rule"></div>
             </div>
           <div id="requestList" class="wish-list"></div>
- 
+
         </div>
       </div>
     </section>
   </main>
- 
+
   <footer class="site-footer">
     <b>HARUVESPER</b>
     <small>© 2026 HARUVESPER. All Rights Reserved.</small>
     <a href="https://www.instagram.com/haru.vesper" target="_blank" rel="noopener noreferrer">Instagram @haru.vesper</a>
   </footer>
- 
+
   <nav class="bottom-nav" aria-label="主選單">
     <a href="#home" data-tab="home"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H14 V14 H10 V20 H3 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Home</a>
     <a href="#wardrobe" data-tab="wardrobe"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3 H20 V21 H4 Z M12 3 V21 M10 12 V13.5 M14 12 V13.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Wardrobe</a>
     <a href="#wish" data-tab="wish"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L14.6 9 L21 9.5 L16 13.6 L17.6 20 L12 16.5 L6.4 20 L8 13.6 L3 9.5 L9.4 9 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Wish Corner</a>
   </nav>
- 
+
   <!-- 全螢幕看圖 -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="作品照片">
     <div class="lb-top">
@@ -591,7 +673,7 @@
     <div id="lbCaption" class="lb-caption"></div>
     <div id="lbThumbs" class="lb-thumbs"></div>
   </div>
- 
+
   <script>
     // ==========================================
     // 💡 設定：這幾行可以直接改，不用動其他程式
@@ -603,10 +685,10 @@
       waitText: "新願望大約等 1～2 個月",
       newArrivalsCount: 4
     };
- 
+
     // 許願池狀態（和試算表 E 欄寫法一致）
     const STATUS = ["收到", "製作中", "已完成待更新衣櫃"];
- 
+
     // 💡 安全：把文字跳脫，避免有人輸入 <script> 之類的程式碼被執行
     function esc(s) {
       return String(s ?? "").replace(/[&<>"']/g, c =>
@@ -625,16 +707,45 @@
       return /^\d+$/.test(String(p)) ? "NT$" + p : String(p);
     }
     const $ = id => document.getElementById(id);
- 
+
+    // ---------- UI 動畫小工具 ----------
+    document.documentElement.classList.add("anim");
+    const reduceMotion = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+    // 照片載好才加 loaded，讓它淡入（失敗也加，免得一直透明）
+    document.addEventListener("load", e => { if (e.target.tagName === "IMG") e.target.classList.add("loaded"); }, true);
+    document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.classList.add("loaded"); }, true);
+    function settleImgs(root) { root.querySelectorAll("img").forEach(img => { if (img.complete) img.classList.add("loaded"); }); }
+    // 捲到畫面上才浮現；同一批出現的會一個接一個，間隔很短
+    const revealIO = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+      entries.filter(en => en.isIntersecting).forEach((en, i) => {
+        const el = en.target;
+        el.style.transitionDelay = Math.min(i, 6) * 80 + "ms";
+        el.classList.add("in");
+        revealIO.unobserve(el);
+        setTimeout(() => { el.style.transitionDelay = ""; }, 1400);
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }) : null;
+    function reveal(els) {
+      els.forEach(el => {
+        el.classList.add("reveal");
+        if (revealIO && !reduceMotion.matches) revealIO.observe(el); else el.classList.add("in");
+      });
+    }
+    reveal(document.querySelectorAll(".hero-text > *, .about-cols > div, .sec-head, .page-intro, .intro, .process, .wish-form"));
+
     // ---------- 分頁 ----------
     const TABS = ["home", "wardrobe", "wish"];
     const OLD_HASH = { gallery: "wardrobe", request: "wish", about: "home" }; // 舊網址也能用
     let wishesLoaded = false;
- 
+
     function showTab(name, push) {
       name = OLD_HASH[name] || name;
       if (!TABS.includes(name)) name = "home";
-      TABS.forEach(t => { $("tab-" + t).hidden = t !== name; });
+      TABS.forEach(t => {
+        const sec = $("tab-" + t), was = sec.hidden;
+        sec.hidden = t !== name;
+        if (t === name && was) { sec.classList.remove("enter"); void sec.offsetWidth; sec.classList.add("enter"); }
+      });
       document.querySelectorAll("[data-tab]").forEach(a => {
         const on = a.dataset.tab === name;
         a.classList.toggle("active", on);
@@ -645,13 +756,36 @@
       window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", () => showTab(location.hash.slice(1), false));
- 
+
     // ---------- 設定值套到畫面 ----------
-    // 先用上面 CONFIG 的值，等讀到試算表「設定」分頁後再更新
+    // 試算表「設定」分頁讀到之前不顯示 CONFIG 預設值（避免先出現錯的版本再跳成正確的）。
+    // 上次讀到的設定和首頁大圖會記在瀏覽器裡，下次打開直接顯示，再背景更新成最新的。
+    const CACHE_KEY = "haruvesper-settings";
+    function loadCache() {
+      try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); return c && typeof c === "object" ? c : null; }
+      catch (e) { return null; }
+    }
+    function saveCache(c) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(c)); } catch (e) {} }
+    function mergeSettings(d) {
+      if (typeof d.shopUrl === "string") CONFIG.shopUrl = d.shopUrl;
+      if (typeof d.wishOpen === "boolean") CONFIG.wishOpen = d.wishOpen;
+      if (typeof d.waitText === "string" && d.waitText) CONFIG.waitText = d.waitText;
+    }
+    let settingsReady = false;
+    function showPendingSettings() {
+      $("openText").textContent = "讀取中…";
+      $("openLed").classList.add("pending");
+      $("waitText").textContent = "";
+      $("submitBtn").disabled = true;
+      $("submitBtn").textContent = "讀取中…";
+    }
     function applySettings() {
+      settingsReady = true;
       const shop = /^https:\/\/\S+$/i.test(CONFIG.shopUrl || "") ? CONFIG.shopUrl : "";
       document.querySelectorAll(".js-shop").forEach(a => {
         if (!a.dataset.label) a.dataset.label = a.innerHTML;
+        a.classList.remove("pending");
+        a.removeAttribute("aria-hidden"); a.removeAttribute("tabindex");
         a.classList.toggle("disabled", !shop);
         if (shop) {
           a.href = shop; a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -665,17 +799,20 @@
         }
       });
       $("openText").textContent = CONFIG.wishOpen ? "開放許願中" : "暫停許願";
+      $("openLed").classList.remove("pending");
       $("openLed").classList.toggle("off", !CONFIG.wishOpen);
       $("waitText").textContent = CONFIG.waitText;
       $("submitBtn").disabled = !CONFIG.wishOpen;
       $("submitBtn").textContent = CONFIG.wishOpen ? "SEND WISH ・ 送出願望" : "目前暫停許願";
     }
-    applySettings();
- 
+    const cached = loadCache();
+    if (cached) { mergeSettings(cached); applySettings(); }
+    else showPendingSettings();
+
     // ---------- 衣櫥資料 ----------
     let products = [];
     let activeCat = "全部";
- 
+
     function renderSkeletons() {
       let a = "", g = "";
       for (let i = 0; i < 4; i++) a += '<div class="arrival"><div class="ph skeleton"></div></div>';
@@ -684,7 +821,7 @@
       $("grid").innerHTML = g;
     }
     renderSkeletons();
- 
+
     fetch(CONFIG.gasUrl)
       .then(r => r.json())
       .then(data => {
@@ -695,7 +832,7 @@
           category: String(p.category || "").trim(),
           images: (Array.isArray(p.images) ? p.images : []).map(safeUrl).filter(Boolean)
         })).filter(p => p.name && p.images.length);
-        if (!heroSet && products[0]) setHero(products[0].images[0], false); // 還沒有 HOME 圖時先用最新作品
+        heroFallback();
         renderArrivals();
         renderChips();
         renderGrid();
@@ -705,28 +842,41 @@
         $("arrivals").innerHTML = '<div class="msg">遇到一點問題，衣櫥連線失敗</div>';
         $("grid").innerHTML = '<div class="msg">遇到一點問題，衣櫥連線失敗</div>';
       });
- 
-    // 首頁大圖：讀雲端母資料夾最外層的 HOME 圖（舊版 GAS 沒有這個功能時，改用最新作品的照片）
-    let heroSet = false;
-    function setHero(url, fromHome) {
+
+    // 首頁大圖：讀試算表「衣櫥」E1 的 HOME 圖。
+    // 只有確定沒有 HOME 圖（或讀不到）時，才改用最新作品的照片；讀到之前先顯示淡淡的佔位。
+    let noHomeImage = false;
+    const heroImg = $("heroImg");
+    heroImg.addEventListener("load", () => { heroImg.hidden = false; $("heroBox").classList.remove("skeleton"); });
+    heroImg.addEventListener("error", () => { $("heroBox").classList.remove("skeleton"); });
+    function setHero(url) {
       if (!url) return;
-      $("heroImg").src = url;
-      $("heroImg").hidden = false;
-      if (fromHome) heroSet = true;
+      if (heroImg.getAttribute("src") !== url) heroImg.src = url;
     }
+    function heroFallback() {
+      if (noHomeImage && products[0]) setHero(products[0].images[0]);
+    }
+    if (cached && safeUrl(cached.home)) setHero(safeUrl(cached.home));
+
     fetch(CONFIG.gasUrl + "?action=getHome")
       .then(r => r.json())
       .then(d => {
-        if (!d || Array.isArray(d)) return;
-        setHero(safeUrl(d.home), true);
+        if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("getHome 格式不對");
+        const home = safeUrl(d.home);
+        if (home) setHero(home);
+        else { noHomeImage = true; heroFallback(); }
         // 試算表「設定」分頁（舊版 GAS 沒有這些欄位時維持 CONFIG 的值）
-        if (typeof d.shopUrl === "string") CONFIG.shopUrl = d.shopUrl;
-        if (typeof d.wishOpen === "boolean") CONFIG.wishOpen = d.wishOpen;
-        if (typeof d.waitText === "string" && d.waitText) CONFIG.waitText = d.waitText;
+        mergeSettings(d);
         applySettings();
+        saveCache({ shopUrl: CONFIG.shopUrl, wishOpen: CONFIG.wishOpen, waitText: CONFIG.waitText, home: home });
       })
-      .catch(() => {});
- 
+      .catch(err => {
+        // 連線失敗：有記住的就維持記住的；沒有的話才退回 CONFIG 預設值，網站照常能用
+        console.error("設定讀取失敗:", err);
+        if (!settingsReady) applySettings();
+        if (!(cached && safeUrl(cached.home))) { noHomeImage = true; heroFallback(); }
+      });
+
     function renderArrivals() {
       const box = $("arrivals");
       if (!products.length) { box.innerHTML = '<div class="msg">衣櫥目前空空的</div>'; return; }
@@ -737,14 +887,16 @@
         </button>`).join("");
       box.querySelectorAll(".arrival").forEach(b =>
         b.addEventListener("click", () => openLightbox(products[+b.dataset.i], 0)));
+      settleImgs(box);
+      reveal(box.querySelectorAll(".arrival"));
     }
- 
+
     function categories() {
       const cats = [];
       products.forEach(p => { const c = p.category || "其他"; if (!cats.includes(c)) cats.push(c); });
       return cats;
     }
- 
+
     function renderChips() {
       const cats = categories();
       const box = $("chips");
@@ -757,7 +909,7 @@
         renderGrid();
       }));
     }
- 
+
     function renderGrid() {
       const box = $("grid");
       const list = products.filter(p => activeCat === "全部" || (p.category || "其他") === activeCat);
@@ -784,11 +936,13 @@
         track.querySelectorAll("button").forEach(b =>
           b.addEventListener("click", () => openLightbox(p, +b.dataset.k)));
       });
+      settleImgs(box);
+      reveal(box.querySelectorAll(".card"));
     }
- 
+
     // ---------- 全螢幕看圖 ----------
     let lbItem = null, lbIndex = 0, lastFocus = null;
- 
+
     function openLightbox(p, k) {
       lbItem = p; lastFocus = document.activeElement;
       $("lbTrack").innerHTML = p.images.map(u => `<div><img src="${u}" alt="${esc(p.name)}" referrerpolicy="no-referrer"><span class="lb-wm"></span></div>`).join("");
@@ -798,6 +952,7 @@
       $("lbThumbs").innerHTML = p.images.length > 1 ? p.images.map((u, j) =>
         `<button type="button" data-k="${j}" aria-label="第 ${j + 1} 張"><img src="${u}" alt="" referrerpolicy="no-referrer"></button>`).join("") : "";
       $("lbThumbs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => goSlide(+b.dataset.k)));
+      settleImgs($("lightbox"));
       $("lbCaption").textContent = p.name + "・" + priceText(p.price);
       const multi = p.images.length > 1;
       $("lbPrev").style.visibility = $("lbNext").style.visibility = multi ? "visible" : "hidden";
@@ -825,7 +980,7 @@
       const n = lbItem.images.length;
       lbIndex = (k + n) % n;
       const track = $("lbTrack");
-      track.scrollTo({ left: lbIndex * track.clientWidth, behavior: instant ? "auto" : "smooth" });
+      track.scrollTo({ left: lbIndex * track.clientWidth, behavior: instant || reduceMotion.matches ? "auto" : "smooth" });
       updateLb();
     }
     function updateLb() {
@@ -847,7 +1002,7 @@
       if (e.key === "ArrowLeft") goSlide(lbIndex - 1);
       if (e.key === "ArrowRight") goSlide(lbIndex + 1);
     });
- 
+
     // ---------- 許願池清單 ----------
     function fetchRequestList() {
       const box = $("requestList");
@@ -860,7 +1015,7 @@
           $("countText").textContent = "—";
         });
     }
- 
+
     function renderRequestList(items) {
       const box = $("requestList");
       items = Array.isArray(items) ? items.slice().reverse() : [];
@@ -887,39 +1042,41 @@
           ${k >= 0 ? `<span class="badge s${k}">${esc(st)}</span>` : ""}
         </div>`;
       }).join("");
+      settleImgs(box);
+      reveal(box.querySelectorAll(".wish"));
     }
- 
+
     // ---------- 送出願望 ----------
     function setMsg(text, type) {
       const m = $("formMsg");
       m.textContent = text;
       m.className = "form-msg" + (type ? " " + type : "");
     }
- 
+
     $("wishForm").addEventListener("submit", e => {
       e.preventDefault();
-      if (!CONFIG.wishOpen) return;
+      if (!settingsReady || !CONFIG.wishOpen) return;
       const userName = $("requestUser").value.trim();
       const ig = $("requestIg").value.trim().replace(/^@+/, "");
       const comment = $("requestComment").value.trim();
       const file = $("requestImage").files[0];
       const share = $("requestShare").checked;
       const isPrivate = $("requestPrivate").checked;
- 
+
       if (!userName) { setMsg("請填寫暱稱", "err"); $("requestUser").focus(); return; }
       if (!/^[A-Za-z0-9._]{1,30}$/.test(ig)) { setMsg("請填寫正確的 IG 帳號（英文、數字、. 或 _）", "err"); $("requestIg").focus(); return; }
       if (!file) { setMsg("請上傳一張參考圖片", "err"); $("requestImage").focus(); return; }
       if (file.size > 15 * 1024 * 1024) { setMsg("圖片太大了，請選 15MB 以內的照片", "err"); return; }
- 
+
       const btn = $("submitBtn");
       btn.disabled = true;
       btn.textContent = "上傳中…";
       setMsg("");
       compressAndSend(file, userName, "@" + ig, comment, share, isPrivate);
     });
- 
-    function resetBtn() { applySettings(); }
- 
+
+    function resetBtn() { if (settingsReady) applySettings(); else showPendingSettings(); }
+
     function compressAndSend(file, userName, ig, comment, share, isPrivate) {
       const reader = new FileReader();
       reader.onload = e => {
@@ -939,7 +1096,7 @@
       };
       reader.readAsDataURL(file);
     }
- 
+
     // 逐步降低品質／縮小尺寸，直到 <= maxBytes
     function compressToTarget(img, maxBytes) {
       return new Promise((resolve, reject) => {
@@ -970,7 +1127,7 @@
         attempt();
       });
     }
- 
+
     function sendDataToGAS(userName, ig, comment, share, isPrivate, fileData, fileName) {
       fetch(CONFIG.gasUrl, {
         method: "POST",
@@ -992,19 +1149,19 @@
         })
         .catch(() => { resetBtn(); setMsg("送出失敗，請稍後再試", "err"); });
     }
- 
+
     // ---------- 防止右鍵、長按、拖曳存圖 ----------
     document.addEventListener("contextmenu", e => { if (e.target.closest("img, .slides, .hero-img, .lightbox, .arrival, .wish .thumb")) e.preventDefault(); });
     document.addEventListener("dragstart", e => { if (e.target.closest("img")) e.preventDefault(); });
- 
+
     // ---------- 開啟時依網址停在對應分頁 ----------
     showTab(location.hash.slice(1) || "home", false);
- 
+
     // ---------- 可安裝到手機主畫面（PWA） ----------
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
     }
   </script>
 </body>
- 
+
 </html>
