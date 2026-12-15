@@ -688,6 +688,8 @@
 
     // 許願池狀態（和試算表 E 欄寫法一致）
     const STATUS = ["收到", "製作中", "已完成待更新衣櫃"];
+    // 狀態對應：只要以「已完成」或「完成」開頭（例如「已完成」「已完成待更新衣櫃」）都算完成
+    function statusIndex(st) { if (/^(已)?完成/.test(st)) return 2; return STATUS.indexOf(st); }
 
     // 💡 安全：把文字跳脫，避免有人輸入 <script> 之類的程式碼被執行
     function esc(s) {
@@ -1020,13 +1022,13 @@
       const box = $("requestList");
       items = Array.isArray(items) ? items.slice().reverse() : [];
       const count = [0, 0, 0];
-      items.forEach(it => { const st = String(it.status || "").trim(); const k = st ? STATUS.indexOf(st) : 0; if (k >= 0) count[k]++; }); // 狀態空白（待確認）也算排隊
+      items.forEach(it => { const st = String(it.status || "").trim(); const k = st ? statusIndex(st) : 0; if (k >= 0) count[k]++; }); // 狀態空白（待確認）也算排隊
       $("countText").textContent = `製作中 ${count[1]} 件・排隊 ${count[0]} 件`;
       if (!items.length) { box.innerHTML = '<div class="msg">目前願望都已實現</div>'; return; }
       box.innerHTML = items.map(it => {
         const img = safeUrl(it.imageUrl);
         const st = String(it.status || "").trim() || "待確認";
-        const k = st === "待確認" ? 3 : STATUS.indexOf(st);
+        const k = st === "待確認" ? 3 : statusIndex(st);
         const no = String(it.no || "").trim();
         const noHtml = no ? `<span class="wish-no">${esc(no)}</span>` : "";
         if (it.private) {
